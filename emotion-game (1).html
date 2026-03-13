@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Feelings Friends</title>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="Feelings Friends"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="theme-color" content="#7C5CBF"/>
+<meta name="description" content="A fun emotion learning game for children"/>
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQwIiBmaWxsPSIjN0M1Q0JGIi8+PHRleHQgeD0iOTYiIHk9IjEzMCIgZm9udC1zaXplPSIxMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfjIg8L3RleHQ+PHRleHQgeD0iOTYiIHk9IjE4MCIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LWZhbWlseT0iQXJpYWwiPkZlZWxpbmdzPC90ZXh0Pjwvc3ZnPg=="/>
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIkZlZWxpbmdzIEZyaWVuZHMiLCAic2hvcnRfbmFtZSI6ICJGZWVsaW5ncyIsICJkZXNjcmlwdGlvbiI6ICJBIGZ1biBlbW90aW9uIGxlYXJuaW5nIGdhbWUgZm9yIGNoaWxkcmVuIiwgInN0YXJ0X3VybCI6ICIuIiwgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNGRkY4RjAiLCAidGhlbWVfY29sb3IiOiAiIzdDNUNCRiIsICJvcmllbnRhdGlvbiI6ICJwb3J0cmFpdC1wcmltYXJ5IiwgImljb25zIjogW3sic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owaWFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jaUlIWnBaWGRDYjNnOUlqQWdNQ0F4T1RJZ01Ua3lJajQ4Y21WamRDQjNhV1IwYUQwaU1Ua3lJaUJvWldsbmFIUTlJakU1TWlJZ2NuZzlJalF3SWlCbWFXeHNQU0lqTjBNMVEwSkdJaTgrUEhSbGVIUWdlRDBpT1RZaUlIazlJakV6TUNJZ1ptOXVkQzF6YVhwbFBTSXhNVEFpSUhSbGVIUXRZVzVqYUc5eVBTSnRhV1JrYkdVaVB2Q2ZqSWc4TDNSbGVIUStQSFJsZUhRZ2VEMGlPVFlpSUhrOUlqRTRNQ0lnWm05dWRDMXphWHBsUFNJeU1pSWdabTl1ZEMxM1pXbG5hSFE5SW1KdmJHUWlJSFJsZUhRdFlXNWphRzl5UFNKdGFXUmtiR1VpSUdacGJHdzlJbmRvYVhSbElpQm1iMjUwTFdaaGJXbHNlVDBpUVhKcFlXd2lQa1psWld4cGJtZHpQQzkwWlhoMFBqd3ZjM1puUGc9PSIsICJzaXplcyI6ICIxOTJ4MTkyIiwgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCJ9LCB7InNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUI0Yld4dWN6MGlhSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM5emRtY2lJSFpwWlhkQ2IzZzlJakFnTUNBMU1USWdOVEV5SWo0OGNtVmpkQ0IzYVdSMGFEMGlOVEV5SWlCb1pXbG5hSFE5SWpVeE1pSWdjbmc5SWpFd01DSWdabWxzYkQwaUl6ZEROVU5DUmlJdlBqeDBaWGgwSUhnOUlqSTFOaUlnZVQwaU16UXdJaUJtYjI1MExYTnBlbVU5SWpJNU1DSWdkR1Y0ZEMxaGJtTm9iM0k5SW0xcFpHUnNaU0krOEorTWlEd3ZkR1Y0ZEQ0OGRHVjRkQ0I0UFNJeU5UWWlJSGs5SWpRMk1DSWdabTl1ZEMxemFYcGxQU0kxT0NJZ1ptOXVkQzEzWldsbmFIUTlJbUp2YkdRaUlIUmxlSFF0WVc1amFHOXlQU0p0YVdSa2JHVWlJR1pwYkd3OUluZG9hWFJsSWlCbWIyNTBMV1poYldsc2VUMGlRWEpwWVd3aVBrWmxaV3hwYm1kelBDOTBaWGgwUGp3dmMzWm5QZz09IiwgInNpemVzIjogIjUxMng1MTIiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIn1dfQ=="/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #FFF8F0;
+  --card: #FFFFFF;
+  --text: #2D2D2D;
+  --text2: #6B6B6B;
+  --border: #E8E0D5;
+  --green: #4CAF7D;
+  --green-light: #E8F7EE;
+  --red: #E85D5D;
+  --red-light: #FDEAEA;
+  --yellow: #FFD166;
+  --purple: #7C5CBF;
+  --purple-light: #EDE8F7;
+  --blue: #4A90D9;
+  --blue-light: #E8F1FB;
+  --orange: #FF8C42;
+  --pink: #FF6B9D;
+  --teal: #26C6B0;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  --radius: 20px;
+  --radius-sm: 12px;
+}
+.hc {
+  --bg: #000000;
+  --card: #111111;
+  --text: #FFFFFF;
+  --text2: #CCCCCC;
+  --border: #444444;
+  --green: #00FF88;
+  --green-light: #003322;
+  --red: #FF4444;
+  --red-light: #330000;
+  --yellow: #FFFF00;
+  --purple: #BB88FF;
+  --purple-light: #220044;
+  --blue: #44AAFF;
+  --blue-light: #001133;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* TOP BAR */
+#topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background: var(--card);
+  border-bottom: 1.5px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+}
+#game-title { font-size: 22px; font-weight: 900; color: var(--purple); letter-spacing: -0.5px; }
+#top-controls { display: flex; gap: 8px; align-items: center; }
+.ctrl-btn {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  cursor: pointer; font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.15s, background 0.15s;
+}
+.ctrl-btn:hover { transform: scale(1.1); background: var(--border); }
+.ctrl-btn.active { background: var(--purple-light); border-color: var(--purple); }
+
+/* SCREENS */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* WELCOME SCREEN */
+#welcome {
+  max-width: 500px; margin: 0 auto; padding: 30px 20px;
+  text-align: center;
+}
+#welcome h1 { font-size: 32px; font-weight: 900; color: var(--purple); margin-bottom: 8px; }
+#welcome p { font-size: 16px; color: var(--text2); margin-bottom: 28px; line-height: 1.6; }
+.char-select-label { font-size: 14px; font-weight: 700; color: var(--text2); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+#char-picker { display: flex; gap: 12px; justify-content: center; margin-bottom: 28px; flex-wrap: wrap; }
+.char-pick-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 12px 16px;
+  background: var(--card); border: 2px solid var(--border);
+  border-radius: var(--radius-sm); cursor: pointer;
+  transition: all 0.15s; font-family: 'Nunito', sans-serif;
+}
+.char-pick-btn:hover { border-color: var(--purple); transform: translateY(-2px); }
+.char-pick-btn.selected { border-color: var(--purple); background: var(--purple-light); }
+.char-pick-btn svg { width: 60px; height: 60px; }
+.char-pick-btn span { font-size: 13px; font-weight: 700; color: var(--text); }
+.mode-select-label { font-size: 14px; font-weight: 700; color: var(--text2); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+#mode-picker { display: flex; gap: 10px; justify-content: center; margin-bottom: 28px; }
+.mode-pick-btn {
+  flex: 1; max-width: 160px; padding: 14px 10px;
+  background: var(--card); border: 2px solid var(--border);
+  border-radius: var(--radius-sm); cursor: pointer;
+  font-family: 'Nunito', sans-serif; transition: all 0.15s;
+  text-align: center;
+}
+.mode-pick-btn:hover { border-color: var(--purple); }
+.mode-pick-btn.selected { border-color: var(--purple); background: var(--purple-light); }
+.mode-pick-btn .mode-icon { font-size: 28px; margin-bottom: 4px; }
+.mode-pick-btn .mode-name { font-size: 15px; font-weight: 800; color: var(--text); }
+.mode-pick-btn .mode-desc { font-size: 12px; color: var(--text2); margin-top: 2px; }
+#start-btn {
+  width: 100%; padding: 18px; font-size: 20px; font-weight: 900;
+  background: var(--purple); color: white; border: none;
+  border-radius: var(--radius); cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  transition: transform 0.15s, background 0.15s;
+  letter-spacing: 0.3px;
+}
+#start-btn:hover { transform: scale(1.02); background: #6a4aad; }
+
+/* LEARN SCREEN */
+#learn { max-width: 500px; margin: 0 auto; padding: 20px; }
+#learn-header { text-align: center; margin-bottom: 20px; }
+#learn-header h2 { font-size: 22px; font-weight: 900; color: var(--purple); }
+#learn-header p { font-size: 14px; color: var(--text2); margin-top: 4px; }
+#learn-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+.learn-card {
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); padding: 14px 10px; text-align: center;
+  cursor: pointer; transition: all 0.2s;
+}
+.learn-card:hover { transform: translateY(-3px); border-color: var(--purple); }
+.learn-card .lc-emoji { font-size: 40px; margin-bottom: 6px; }
+.learn-card .lc-name { font-size: 15px; font-weight: 800; color: var(--text); }
+.learn-card .lc-example { font-size: 12px; color: var(--text2); margin-top: 4px; line-height: 1.4; }
+#learn-play-btn {
+  width: 100%; padding: 16px; font-size: 18px; font-weight: 900;
+  background: var(--green); color: white; border: none;
+  border-radius: var(--radius); cursor: pointer;
+  font-family: 'Nunito', sans-serif; transition: transform 0.15s;
+}
+#learn-play-btn:hover { transform: scale(1.02); }
+
+/* GAME SCREEN */
+#game-screen { max-width: 500px; margin: 0 auto; padding: 16px 20px; }
+#level-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 14px;
+}
+#level-badge {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--purple-light); border-radius: 20px; padding: 6px 14px;
+  font-size: 13px; font-weight: 800; color: var(--purple);
+}
+#score-badge {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--yellow); border-radius: 20px; padding: 6px 14px;
+  font-size: 13px; font-weight: 800; color: #7a5000;
+}
+#progress-track {
+  height: 8px; background: var(--border); border-radius: 10px; margin-bottom: 14px; overflow: hidden;
+}
+#progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--purple), var(--pink));
+  border-radius: 10px; transition: width 0.4s ease;
+}
+#face-card {
+  background: var(--card); border: 2px solid var(--border);
+  border-radius: var(--radius); padding: 20px 16px; text-align: center; margin-bottom: 14px;
+  transition: transform 0.3s;
+}
+#face-card.bounce { animation: bounce 0.45s ease; }
+#face-card.shake { animation: shake 0.4s ease; }
+@keyframes bounce { 0%{transform:scale(1)} 35%{transform:scale(1.08)} 65%{transform:scale(0.95)} 100%{transform:scale(1)} }
+@keyframes shake { 0%{transform:translateX(0)} 20%{transform:translateX(-8px)} 50%{transform:translateX(8px)} 80%{transform:translateX(-5px)} 100%{transform:translateX(0)} }
+#char-stage { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+#char-stage svg { width: 130px; height: 130px; }
+#char-stage .char-label {
+  font-size: 14px; font-weight: 700;
+  background: var(--purple-light); color: var(--purple);
+  padding: 4px 14px; border-radius: 20px;
+}
+#scenario-box {
+  margin-top: 12px; padding: 10px 14px;
+  background: var(--blue-light); border-radius: var(--radius-sm);
+  font-size: 14px; color: var(--blue); font-weight: 600; line-height: 1.5;
+  border-left: 3px solid var(--blue);
+}
+#scenario-box.hidden { display: none; }
+#hint-text {
+  font-size: 17px; font-weight: 800; color: var(--text);
+  margin-top: 10px;
+}
+#body-clue {
+  font-size: 12px; color: var(--text2); margin-top: 6px;
+  font-style: italic;
+}
+#choices { display: grid; gap: 10px; margin-bottom: 12px; }
+#choices.two-col { grid-template-columns: 1fr 1fr; }
+#choices.four-col { grid-template-columns: 1fr 1fr; }
+.choice-btn {
+  padding: 14px 10px; font-size: 15px; font-weight: 800;
+  color: var(--text); background: var(--card);
+  border: 2px solid var(--border); border-radius: var(--radius-sm);
+  cursor: pointer; transition: all 0.15s;
+  font-family: 'Nunito', sans-serif;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.choice-btn:hover { border-color: var(--purple); background: var(--purple-light); transform: translateY(-2px); }
+.choice-btn:active { transform: scale(0.97); }
+.choice-btn.correct { background: var(--green-light); border-color: var(--green); color: #1a6b3a; }
+.choice-btn.wrong { background: var(--red-light); border-color: var(--red); color: #8b1a1a; }
+.choice-btn.disabled { pointer-events: none; }
+.choice-emoji { font-size: 34px; line-height: 1; }
+#feedback {
+  min-height: 44px; text-align: center; font-size: 16px;
+  font-weight: 800; margin-bottom: 10px; line-height: 1.4;
+  padding: 0 10px;
+}
+#feedback.good { color: var(--green); }
+#feedback.oops { color: var(--red); }
+#next-btn {
+  display: none; width: 100%; padding: 15px;
+  font-size: 17px; font-weight: 900;
+  background: var(--purple); color: white; border: none;
+  border-radius: var(--radius); cursor: pointer;
+  font-family: 'Nunito', sans-serif; transition: transform 0.15s;
+}
+#next-btn:hover { transform: scale(1.02); }
+
+/* END SCREEN */
+#end-screen { max-width: 500px; margin: 0 auto; padding: 24px 20px; }
+#end-hero { text-align: center; margin-bottom: 24px; }
+#end-trophy { font-size: 72px; }
+#end-stars-row { display: flex; justify-content: center; gap: 6px; margin: 10px 0; font-size: 30px; }
+#end-msg { font-size: 26px; font-weight: 900; color: var(--purple); margin-top: 8px; }
+#end-sub { font-size: 15px; color: var(--text2); margin-top: 6px; }
+#end-score-row {
+  display: flex; gap: 10px; margin-bottom: 20px;
+}
+.end-stat {
+  flex: 1; background: var(--card); border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); padding: 14px; text-align: center;
+}
+.end-stat .stat-val { font-size: 28px; font-weight: 900; color: var(--purple); }
+.end-stat .stat-lbl { font-size: 12px; color: var(--text2); font-weight: 600; margin-top: 2px; }
+#parent-section {
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); padding: 16px; margin-bottom: 20px;
+}
+#parent-toggle {
+  display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer; user-select: none;
+}
+#parent-toggle span { font-size: 15px; font-weight: 800; color: var(--text); }
+#parent-toggle .toggle-icon { font-size: 18px; transition: transform 0.2s; }
+#parent-content { display: none; margin-top: 14px; }
+#parent-content.open { display: block; }
+.missed-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.missed-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px; background: var(--bg);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+.missed-item .mi-emoji { font-size: 24px; }
+.missed-item .mi-info { flex: 1; }
+.missed-item .mi-name { font-weight: 800; color: var(--text); }
+.missed-item .mi-tip { font-size: 12px; color: var(--text2); margin-top: 2px; }
+.mi-count {
+  font-size: 12px; font-weight: 800;
+  background: var(--red-light); color: var(--red);
+  padding: 3px 8px; border-radius: 10px;
+}
+#end-btns { display: flex; gap: 10px; }
+#play-again-btn, #back-home-btn {
+  flex: 1; padding: 15px; font-size: 16px; font-weight: 900;
+  border-radius: var(--radius); cursor: pointer;
+  font-family: 'Nunito', sans-serif; border: none; transition: transform 0.15s;
+}
+#play-again-btn { background: var(--purple); color: white; }
+#play-again-btn:hover { transform: scale(1.02); }
+#back-home-btn { background: var(--card); color: var(--text); border: 2px solid var(--border); }
+#back-home-btn:hover { background: var(--bg); }
+
+/* CONFETTI */
+#confetti-canvas {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 999;
+}
+
+/* CALM MODE */
+.calm * { animation: none !important; transition: none !important; }
+
+/* NO ANIM MODE */
+.no-anim #face-card.bounce, .no-anim #face-card.shake { animation: none !important; }
+
+/* ── MOBILE ── */
+@media (max-width: 480px) {
+  #topbar { padding: 10px 14px; }
+  #game-title { font-size: 17px; }
+  .ctrl-btn { width: 34px; height: 34px; font-size: 16px; }
+  #welcome { padding: 20px 14px; }
+  #welcome h1 { font-size: 26px; }
+  #welcome p { font-size: 14px; margin-bottom: 20px; }
+  #char-picker { gap: 8px; }
+  .char-pick-btn { padding: 10px 10px; }
+  .char-pick-btn svg { width: 48px; height: 48px; }
+  .char-pick-btn span { font-size: 12px; }
+  #mode-picker { gap: 8px; }
+  .mode-pick-btn { padding: 12px 8px; }
+  .mode-pick-btn .mode-icon { font-size: 22px; }
+  .mode-pick-btn .mode-name { font-size: 13px; }
+  .mode-pick-btn .mode-desc { font-size: 11px; }
+  #start-btn { padding: 16px; font-size: 18px; }
+  #learn { padding: 14px; }
+  #learn-cards { gap: 8px; }
+  .learn-card { padding: 10px 8px; }
+  .learn-card .lc-emoji { font-size: 32px; }
+  .learn-card .lc-name { font-size: 13px; }
+  .learn-card .lc-example { font-size: 11px; }
+  #game-screen { padding: 10px 14px; }
+  #level-badge, #score-badge { font-size: 12px; padding: 5px 10px; }
+  #face-card { padding: 14px 10px 10px; margin-bottom: 10px; }
+  #char-stage svg { width: 100px; height: 100px; }
+  #scenario-box { font-size: 13px; padding: 8px 10px; margin-top: 8px; }
+  #hint-text { font-size: 15px; margin-top: 8px; }
+  #body-clue { font-size: 11px; }
+  #choices { gap: 8px; margin-bottom: 8px; }
+  .choice-btn { padding: 12px 6px; font-size: 14px; }
+  .choice-emoji { font-size: 28px; }
+  #feedback { font-size: 14px; min-height: 36px; }
+  #next-btn { padding: 14px; font-size: 16px; }
+  #end-screen { padding: 16px 14px; }
+  #end-trophy { font-size: 56px; }
+  #end-stars-row { font-size: 24px; gap: 4px; }
+  #end-msg { font-size: 20px; }
+  #end-sub { font-size: 13px; }
+  .end-stat { padding: 10px; }
+  .end-stat .stat-val { font-size: 22px; }
+  .end-stat .stat-lbl { font-size: 11px; }
+  #parent-section { padding: 12px; }
+  #parent-toggle span { font-size: 13px; }
+  .missed-item { font-size: 13px; }
+  .missed-item .mi-emoji { font-size: 20px; }
+  #play-again-btn, #back-home-btn { padding: 13px; font-size: 14px; }
+}
+@media (max-width: 360px) {
+  #game-title { font-size: 15px; }
+  .ctrl-btn { width: 30px; height: 30px; font-size: 14px; }
+  .char-pick-btn svg { width: 40px; height: 40px; }
+  #char-stage svg { width: 86px; height: 86px; }
+  .choice-btn { padding: 10px 4px; font-size: 13px; }
+  .choice-emoji { font-size: 24px; }
+}
+.choice-btn, #start-btn, #next-btn, #play-again-btn, #back-home-btn, #learn-play-btn, .ctrl-btn {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+#topbar {
+  padding-left: max(14px, env(safe-area-inset-left));
+  padding-right: max(14px, env(safe-area-inset-right));
+}
+body { padding-bottom: env(safe-area-inset-bottom); }
+
+/* ── TABLET (768px – 1024px) ── */
+@media (min-width: 600px) {
+  #topbar { padding: 14px 32px; }
+  #game-title { font-size: 26px; }
+  .ctrl-btn { width: 44px; height: 44px; font-size: 20px; }
+
+  /* Welcome: wider, bigger chars */
+  #welcome { max-width: 680px; padding: 40px 32px; }
+  #welcome h1 { font-size: 40px; }
+  #welcome p { font-size: 18px; }
+  #char-picker { gap: 18px; }
+  .char-pick-btn { padding: 16px 20px; }
+  .char-pick-btn svg { width: 80px; height: 80px; }
+  .char-pick-btn span { font-size: 15px; }
+  #mode-picker { gap: 16px; }
+  .mode-pick-btn { max-width: 200px; padding: 18px 14px; }
+  .mode-pick-btn .mode-icon { font-size: 34px; }
+  .mode-pick-btn .mode-name { font-size: 17px; }
+  .mode-pick-btn .mode-desc { font-size: 13px; }
+  #start-btn { padding: 20px; font-size: 22px; border-radius: 24px; }
+
+  /* Learn: 3 columns on tablet */
+  #learn { max-width: 700px; padding: 28px 32px; }
+  #learn-cards { grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .learn-card { padding: 18px 12px; }
+  .learn-card .lc-emoji { font-size: 48px; }
+  .learn-card .lc-name { font-size: 16px; }
+  .learn-card .lc-example { font-size: 13px; }
+  #learn-play-btn { padding: 18px; font-size: 20px; }
+
+  /* Game: side-by-side layout on tablet */
+  #game-screen { max-width: 720px; padding: 20px 32px; }
+  #level-badge, #score-badge { font-size: 15px; padding: 8px 18px; }
+
+  #game-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  #face-card { margin-bottom: 0; padding: 24px 20px; }
+  #char-stage svg { width: 160px; height: 160px; }
+  #hint-text { font-size: 20px; }
+  #scenario-box { font-size: 15px; }
+  #body-clue { font-size: 13px; }
+
+  #right-panel { display: flex; flex-direction: column; gap: 12px; }
+  #choices { margin-bottom: 0; }
+  #choices.two-col { grid-template-columns: 1fr 1fr; gap: 12px; }
+  #choices.four-col { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .choice-btn { padding: 18px 12px; font-size: 17px; }
+  .choice-emoji { font-size: 40px; }
+  #feedback { font-size: 17px; min-height: 48px; }
+  #next-btn { padding: 18px; font-size: 19px; }
+
+  /* End screen */
+  #end-screen { max-width: 680px; padding: 32px; }
+  #end-trophy { font-size: 88px; }
+  #end-stars-row { font-size: 36px; }
+  #end-msg { font-size: 32px; }
+  #end-sub { font-size: 17px; }
+  .end-stat .stat-val { font-size: 34px; }
+  .end-stat .stat-lbl { font-size: 13px; }
+  #play-again-btn, #back-home-btn { padding: 18px; font-size: 18px; }
+}
+
+/* ── LARGE TABLET / IPAD PRO (1024px+) ── */
+@media (min-width: 1024px) {
+  #welcome { max-width: 780px; }
+  #game-screen { max-width: 860px; }
+  #end-screen { max-width: 780px; }
+  #learn { max-width: 820px; }
+  #learn-cards { grid-template-columns: repeat(5, 1fr); }
+  #char-stage svg { width: 190px; height: 190px; }
+  .choice-btn { padding: 20px 14px; font-size: 18px; }
+  .choice-emoji { font-size: 44px; }
+}
+</style>
+</head>
+<body>
+
+<div id="install-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:200;background:#7C5CBF;color:white;padding:14px 16px;align-items:center;gap:12px;box-shadow:0 -2px 16px rgba(0,0,0,0.15);">
+  <span style="font-size:26px;">🌈</span>
+  <div style="flex:1;font-family:Nunito,sans-serif;">
+    <div style="font-size:15px;font-weight:800;">Add to Home Screen</div>
+    <div style="font-size:12px;opacity:0.85;">Play offline, anytime!</div>
+  </div>
+  <button id="install-btn" style="background:white;color:#7C5CBF;border:none;border-radius:20px;padding:8px 18px;font-size:14px;font-weight:800;font-family:Nunito,sans-serif;cursor:pointer;">Install</button>
+  <button id="install-dismiss" style="background:transparent;border:none;color:white;font-size:22px;cursor:pointer;padding:0 4px;">✕</button>
+</div>
+<canvas id="confetti-canvas"></canvas>
+
+<div id="topbar">
+  <div id="game-title">Feelings Friends 🌈</div>
+  <div id="top-controls">
+    <button class="ctrl-btn" id="sound-btn" title="Sound on/off">🔊</button>
+    <button class="ctrl-btn" id="calm-btn" title="Calm mode">🌿</button>
+    <button class="ctrl-btn" id="hc-btn" title="High contrast">👁</button>
+    <button class="ctrl-btn" id="learn-btn" title="Learning cards">📚</button>
+  </div>
+</div>
+
+<!-- WELCOME SCREEN -->
+<div id="welcome" class="screen active">
+  <h1>Hello, Friend! 👋</h1>
+  <p>Let's learn about feelings together!<br>Choose your friend and let's play.</p>
+
+  <div class="char-select-label">Choose your friend</div>
+  <div id="char-picker"></div>
+
+  <div class="mode-select-label">Choose your level</div>
+  <div id="mode-picker">
+    <button class="mode-pick-btn selected" data-mode="easy">
+      <div class="mode-icon">⭐</div>
+      <div class="mode-name">Easy</div>
+      <div class="mode-desc">2 choices</div>
+    </button>
+    <button class="mode-pick-btn" data-mode="medium">
+      <div class="mode-icon">⭐⭐</div>
+      <div class="mode-name">Medium</div>
+      <div class="mode-desc">4 choices</div>
+    </button>
+    <button class="mode-pick-btn" data-mode="hard">
+      <div class="mode-icon">⭐⭐⭐</div>
+      <div class="mode-name">Hard</div>
+      <div class="mode-desc">Scenarios too!</div>
+    </button>
+  </div>
+
+  <div id="ios-tip" style="display:none;margin-top:16px;padding:12px 16px;background:#EDE8F7;border-radius:12px;font-size:13px;color:#534AB7;font-family:Nunito,sans-serif;line-height:1.5;">
+  <strong>📱 iPhone/iPad:</strong> Tap the Share button <strong>⎋</strong> then <strong>"Add to Home Screen"</strong> to install this game!
+</div>
+<script>
+(function(){
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone;
+  if(isIOS) document.getElementById('ios-tip').style.display='block';
+})();
+</script>
+<button id="start-btn">Let's Play! 🎮</button>
+</div>
+
+<!-- LEARN SCREEN -->
+<div id="learn" class="screen">
+  <div id="learn-header">
+    <h2>Feelings Flash Cards 📚</h2>
+    <p>Tap each card to learn about feelings</p>
+  </div>
+  <div id="learn-cards"></div>
+  <button id="learn-play-btn">Ready to Play! ▶</button>
+</div>
+
+<!-- GAME SCREEN -->
+<div id="game-screen" class="screen">
+  <div id="level-bar">
+    <div id="level-badge">⭐ <span id="level-name">Beginner</span></div>
+    <div id="score-badge">🌟 <span id="score-display">0</span> pts</div>
+  </div>
+  <div id="progress-track"><div id="progress-fill" style="width:0%"></div></div>
+  <div id="game-layout">
+    <div id="face-card">
+      <div id="char-stage">
+        <svg id="char-svg" viewBox="0 0 130 130" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="char-label" id="char-label">Sunny</div>
+      </div>
+      <div id="scenario-box" class="hidden"></div>
+      <div id="hint-text">How is this friend feeling?</div>
+      <div id="body-clue"></div>
+    </div>
+    <div id="right-panel">
+      <div id="choices" class="two-col"></div>
+      <div id="feedback"></div>
+      <button id="next-btn">Next ➜</button>
+    </div>
+  </div>
+</div>
+
+<!-- END SCREEN -->
+<div id="end-screen" class="screen">
+  <div id="end-hero">
+    <div id="end-trophy">🏆</div>
+    <div id="end-stars-row"></div>
+    <div id="end-msg"></div>
+    <div id="end-sub"></div>
+  </div>
+  <div id="end-score-row">
+    <div class="end-stat"><div class="stat-val" id="final-score">0</div><div class="stat-lbl">Score</div></div>
+    <div class="end-stat"><div class="stat-val" id="final-correct">0/8</div><div class="stat-lbl">Correct</div></div>
+    <div class="end-stat"><div class="stat-val" id="final-streak">0</div><div class="stat-lbl">Best Streak</div></div>
+  </div>
+  <div id="parent-section">
+    <div id="parent-toggle">
+      <span>📋 Parent & Teacher Notes</span>
+      <span class="toggle-icon" id="toggle-icon">▼</span>
+    </div>
+    <div id="parent-content">
+      <div style="font-size:13px;color:var(--text2);margin-bottom:8px;">Emotions that may need more practice:</div>
+      <div class="missed-list" id="missed-list"></div>
+    </div>
+  </div>
+  <div id="end-btns">
+    <button id="play-again-btn">Play Again 🔄</button>
+    <button id="back-home-btn">Home 🏠</button>
+  </div>
+</div>
+
+<script>
+const characters = [
+  {id:'sunny', name:'Sunny', skin:'#FDDBB4', hair:'#BA7517', shirt:'#4A90D9', pants:'#7C5CBF'},
+  {id:'blossom', name:'Blossom', skin:'#F5CBA7', hair:'#993556', shirt:'#FF6B9D', pants:'#4CAF7D'},
+  {id:'leo', name:'Leo', skin:'#C8A882', hair:'#3B6D11', shirt:'#FF8C42', pants:'#26C6B0'},
+  {id:'sky', name:'Sky', skin:'#EAD5B7', hair:'#185FA5', shirt:'#26C6B0', pants:'#FF6B9D'},
+];
+
+const emotions = [
+  {name:'Happy', emoji:'😊', color:'#FFD166', bodyClue:'Their shoulders are up and they look relaxed.',
+   scenario:'You gave your friend a gift. How do they feel?',
+   tip:'Practice smiling together and saying "I feel happy when..."',
+   drawFace: (x,y,r,skin) => `
+     <circle cx="${x}" cy="${y}" r="${r}" fill="${skin}"/>
+     <path d="M${x-13} ${y+8} Q${x} ${y+22} ${x+13} ${y+8}" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+     <circle cx="${x-10}" cy="${y-4}" r="4" fill="#333"/><circle cx="${x+10}" cy="${y-4}" r="4" fill="#333"/>
+     <circle cx="${x-9}" cy="${y-5}" r="1.5" fill="#fff"/><circle cx="${x+11}" cy="${y-5}" r="1.5" fill="#fff"/>
+     <circle cx="${x-14}" cy="${y-2}" r="5" fill="#FF8C8C" opacity="0.4"/>
+     <circle cx="${x+14}" cy="${y-2}" r="5" fill="#FF8C8C" opacity="0.4"/>`
+  },
+  {name:'Sad', emoji:'😢', color:'#85B7EB', bodyClue:'Their head is low and shoulders droop down.',
+   scenario:'Your friend lost their favourite toy. How do they feel?',
+   tip:'Say "I see you feel sad. Would you like a hug?" Validate their feelings.',
+   drawFace: (x,y,r,skin) => `
+     <circle cx="${x}" cy="${y}" r="${r}" fill="${skin}"/>
+     <path d="M${x-12} ${y+12} Q${x} ${y+4} ${x+12} ${y+12}" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+     <circle cx="${x-10}" cy="${y-3}" r="4" fill="#333"/><circle cx="${x+10}" cy="${y-3}" r="4" fill="#333"/>
+     <ellipse cx="${x+13}" cy="${y+6}" rx="3" ry="5" fill="#85B7EB" opacity="0.8"/>
+     <path d="M${x-13} ${y-10} Q${x-10} ${y-14} ${x-7} ${y-10}" stroke="#333" stroke-width="2" fill="none"/>
+     <path d="M${x+7} ${y-10} Q${x+10} ${y-14} ${x+13} ${y-10}" stroke="#333" stroke-width="2" fill="none"/>`
+  },
+  {name:'Angry', emoji:'😡', color:'#F09595', bodyClue:'Their arms might be crossed and body stiff.',
+   scenario:'Someone took your friend\'s turn. How do they feel?',
+   tip:'Teach deep breathing: "Breathe in slowly, breathe out slowly."',
+   drawFace: (x,y,r,skin) => `
+     <circle cx="${x}" cy="${y}" r="${r}" fill="${skin}"/>
+     <path d="M${x-12} ${y+12} Q${x} ${y+5} ${x+12} ${y+12}" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+     <circle cx="${x-10}" cy="${y-2}" r="4" fill="#333"/><circle cx="${x+10}" cy="${y-2}" r="4" fill="#333"/>
+     <line x1="${x-16}" y1="${y-12}" x2="${x-5}" y2="${y-7}" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+     <line x1="${x+5}" y1="${y-7}" x2="${x+16}" y2="${y-12}" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>`
+  },
+  {name:'Scared', emoji:'😨', color:'#AFA9EC', bodyClue:'They might freeze or hide behind something.',
+   scenario:'There was a loud thunder sound. How do they feel?',
+   tip:'Say "You are safe. I am here with you." Offer a safe object like a blanket.',
+   drawFace: (x,y,r,skin) => `
+     <circle cx="${x}" cy="${y}" r="${r}" fill="${skin}"/>
+     <path d="M${x-10} ${y+10} Q${x} ${y+5} ${x+10} ${y+10}" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+     <ellipse cx="${x-10}" cy="${y-3}" rx="6" ry="7" fill="#333"/>
+     <ellipse cx="${x+10}" cy="${y-3}" rx="6" ry="7" fill="#333"/>
+     <ellipse cx="${x-10}" cy="${y-3}" rx="3" ry="4" fill="#fff"/>
+     <ellipse cx="${x+10}" cy="${y-3}" rx="3" ry="4" fill="#fff"/>`
+  },
+  {name:'Surprised', emoji:'😲', color:'#9FE1CB', bodyClue:'Their eyebrows go up and mouth opens wide.',
+   scenario:'A puppy jumps out from behind the sofa! How do they feel?',
+   tip:'Use fun surprises to practice: "Surprise! Here is your snack!"',
+   drawFace: (x,y,r,skin) => `
+     <circle cx="${x}" cy="${y}" r="${r}" fill="${skin}"/>
+     <ellipse cx="${x}" cy="${y+10}" rx="8" ry="7" fill="#333"/>
+     <circle cx="${x-10}" cy="${y-5}" r="5" fill="#333"/>
+     <circle cx="${x+10}" cy="${y-5}" r="5" fill="#333"/>
+     <circle cx="${x-9}" cy="${y-6}" r="2" fill="#fff"/><circle cx="${x+11}" cy="${y-6}" r="2" fill="#fff"/>
+     <path d="M${x-14} ${y-14} Q${x-10} ${y-18} ${x-6} ${y-14}" stroke="#333" stroke-width="2" fill="none"/>
+     <path d="M${x+6} ${y-14} Q${x+10} ${y-18} ${x+14} ${y-14}" stroke="#333" stroke-width="2" fill="none"/>`
+  },
+  {name:'Excited', emoji:'🥳', color:'#EF9F27', bodyClue:'They jump up and down or clap their hands.',
+   scenario:'It is your friend\'s birthday today! How do they feel?',
+   tip:'Channel excitement: "I can see you are very excited! Let\'s jump together!"',
+   drawFace: (x,y,r,skin) => `
+     <circle cx="${x}" cy="${y}" r="${r}" fill="${skin}"/>
+     <path d="M${x-14} ${y+8} Q${x} ${y+24} ${x+14} ${y+8}" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+     <circle cx="${x-10}" cy="${y-5}" r="5" fill="#333"/><circle cx="${x+10}" cy="${y-5}" r="5" fill="#333"/>
+     <circle cx="${x-9}" cy="${y-6}" r="2" fill="#fff"/><circle cx="${x+11}" cy="${y-6}" r="2" fill="#fff"/>
+     <circle cx="${x-15}" cy="${y-4}" r="5" fill="#FF8C8C" opacity="0.5"/>
+     <circle cx="${x+15}" cy="${y-4}" r="5" fill="#FF8C8C" opacity="0.5"/>`
+  },
+  {name:'Calm', emoji:'😌', color:'#5DCAA5', bodyClue:'Their body is relaxed and breathing is slow.',
+   scenario:'Your friend is sitting quietly and reading a book. How do they feel?',
+   tip:'Practice calm breathing: "Put your hand on your tummy and breathe slowly."',
+   drawFace: (x,y,r,skin) => `
+     <circle cx="${x}" cy="${y}" r="${r}" fill="${skin}"/>
+     <path d="M${x-10} ${y+8} Q${x} ${y+13} ${x+10} ${y+8}" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+     <path d="M${x-14} ${y-4} Q${x-10} ${y-7} ${x-6} ${y-4}" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+     <path d="M${x+6} ${y-4} Q${x+10} ${y-7} ${x+14} ${y-4}" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
+  },
+  {name:'Proud', emoji:'🥲', color:'#C0DD97', bodyClue:'They stand tall with their chest out.',
+   scenario:'Your friend finished building a big tower of blocks! How do they feel?',
+   tip:'Celebrate achievements: "Wow, you did that all by yourself! You should feel proud!"',
+   drawFace: (x,y,r,skin) => `
+     <circle cx="${x}" cy="${y}" r="${r}" fill="${skin}"/>
+     <path d="M${x-11} ${y+9} Q${x} ${y+20} ${x+11} ${y+9}" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+     <circle cx="${x-10}" cy="${y-4}" r="4" fill="#333"/><circle cx="${x+10}" cy="${y-4}" r="4" fill="#333"/>
+     <circle cx="${x-9}" cy="${y-5}" r="1.5" fill="#fff"/><circle cx="${x+11}" cy="${y-5}" r="1.5" fill="#fff"/>
+     <ellipse cx="${x+12}" cy="${y+6}" rx="3" ry="4" fill="#85B7EB" opacity="0.7"/>`
+  },
+  {name:'Bored', emoji:'😑', color:'#D3D1C7', bodyClue:'They slouch and stare blankly at nothing.',
+   scenario:'Your friend has been waiting for a long time with nothing to do. How do they feel?',
+   tip:'Offer a choice: "Would you like to draw, play with blocks, or read a book?"',
+   drawFace: (x,y,r,skin) => `
+     <circle cx="${x}" cy="${y}" r="${r}" fill="${skin}"/>
+     <line x1="${x-10}" y1="${y+8}" x2="${x+10}" y2="${y+8}" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+     <line x1="${x-14}" y1="${y-4}" x2="${x-6}" y2="${y-4}" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+     <line x1="${x+6}" y1="${y-4}" x2="${x+14}" y2="${y-4}" stroke="#333" stroke-width="3" stroke-linecap="round"/>`
+  },
+  {name:'Sleepy', emoji:'😴', color:'#B4B2A9', bodyClue:'Their eyes droop and they yawn a lot.',
+   scenario:'It is late at night and your friend has been playing all day. How do they feel?',
+   tip:'Build a calming bedtime routine with dim lights and quiet activities.',
+   drawFace: (x,y,r,skin) => `
+     <circle cx="${x}" cy="${y}" r="${r}" fill="${skin}"/>
+     <path d="M${x-11} ${y+8} Q${x} ${y+13} ${x+11} ${y+8}" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+     <path d="M${x-15} ${y-4} Q${x-10} ${y-8} ${x-5} ${y-4}" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+     <path d="M${x+5} ${y-4} Q${x+10} ${y-8} ${x+15} ${y-4}" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+     <text x="${x+18}" y="${y-12}" font-size="14" fill="#888">💤</text>`
+  },
+];
+
+let selectedChar = characters[0];
+let selectedMode = 'easy';
+let soundOn = true;
+let calmMode = false;
+let highContrast = false;
+let questions = [], current = 0, score = 0, streak = 0, bestStreak = 0;
+let answered = false;
+let missedEmotions = {};
+let AudioCtx2 = window.AudioContext || window.webkitAudioContext;
+let actx = null;
+
+function getAC(){ if(!actx) actx = new AudioCtx2(); return actx; }
+
+function playTone(type){
+  if(!soundOn) return;
+  try{
+    const ac = getAC();
+    if(type==='correct'){
+      [523,659,784].forEach((f,i)=>{
+        const o=ac.createOscillator(),g=ac.createGain();
+        o.connect(g);g.connect(ac.destination);
+        o.type='sine';o.frequency.value=f;
+        const t=ac.currentTime+i*0.14;
+        g.gain.setValueAtTime(0.22,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.25);
+        o.start(t);o.stop(t+0.25);
+      });
+    } else if(type==='wrong'){
+      const o=ac.createOscillator(),g=ac.createGain();
+      o.connect(g);g.connect(ac.destination);
+      o.type='sawtooth';o.frequency.setValueAtTime(250,ac.currentTime);
+      o.frequency.exponentialRampToValueAtTime(150,ac.currentTime+0.3);
+      g.gain.setValueAtTime(0.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.35);
+      o.start();o.stop(ac.currentTime+0.35);
+    } else if(type==='cheer'){
+      [523,659,784,1047,1319].forEach((f,i)=>{
+        const o=ac.createOscillator(),g=ac.createGain();
+        o.connect(g);g.connect(ac.destination);
+        o.type='sine';o.frequency.value=f;
+        const t=ac.currentTime+i*0.11;
+        g.gain.setValueAtTime(0.2,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.28);
+        o.start(t);o.stop(t+0.28);
+      });
+    }
+  }catch(e){}
+}
+
+// CONFETTI
+const canvas = document.getElementById('confetti-canvas');
+const ctx2 = canvas.getContext('2d');
+let confettiPieces = [];
+let animFrame = null;
+
+function launchConfetti(){
+  if(calmMode) return;
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  confettiPieces = [];
+  const colors = ['#FFD166','#FF6B9D','#7C5CBF','#4CAF7D','#4A90D9','#FF8C42','#26C6B0'];
+  for(let i=0;i<120;i++){
+    confettiPieces.push({
+      x: Math.random()*canvas.width,
+      y: -20 - Math.random()*100,
+      w: 8+Math.random()*8, h: 6+Math.random()*6,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      vx: (Math.random()-0.5)*4,
+      vy: 3+Math.random()*4,
+      rot: Math.random()*360,
+      rv: (Math.random()-0.5)*6,
+    });
+  }
+  if(animFrame) cancelAnimationFrame(animFrame);
+  drawConfetti();
+  setTimeout(()=>{ if(animFrame) cancelAnimationFrame(animFrame); ctx2.clearRect(0,0,canvas.width,canvas.height); },3000);
+}
+
+function drawConfetti(){
+  ctx2.clearRect(0,0,canvas.width,canvas.height);
+  confettiPieces.forEach(p=>{
+    ctx2.save();
+    ctx2.translate(p.x,p.y);
+    ctx2.rotate(p.rot*Math.PI/180);
+    ctx2.fillStyle=p.color;
+    ctx2.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+    ctx2.restore();
+    p.x+=p.vx; p.y+=p.vy; p.rot+=p.rv; p.vy+=0.1;
+  });
+  confettiPieces = confettiPieces.filter(p=>p.y<canvas.height+20);
+  if(confettiPieces.length>0) animFrame=requestAnimationFrame(drawConfetti);
+}
+
+// DRAW CHARACTER
+function drawCharSVG(char, emotion, small=false){
+  const s = small?0.7:1;
+  const W=130*s, H=130*s;
+  const cx=W/2, cy=H/2;
+  const headY = cy-8;
+  const bodyY = headY+22;
+  const faceX=cx, faceY=headY, faceR=22;
+
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="${cx}" cy="${bodyY+20}" rx="20" ry="10" fill="${char.pants}" opacity="0.6"/>
+    <rect x="${cx-20}" y="${bodyY}" width="40" height="26" rx="10" fill="${char.shirt}"/>
+    <ellipse cx="${cx}" cy="${bodyY}" rx="22" ry="14" fill="${char.skin}"/>
+    <ellipse cx="${cx}" cy="${headY-20}" rx="20" ry="18" fill="${char.hair}"/>
+    ${emotion.drawFace(faceX, faceY, faceR, char.skin)}
+  </svg>`;
+}
+
+// BUILD CHAR PICKER
+function buildCharPicker(){
+  const el = document.getElementById('char-picker');
+  el.innerHTML='';
+  characters.forEach(c=>{
+    const btn=document.createElement('button');
+    btn.className='char-pick-btn'+(c.id===selectedChar.id?' selected':'');
+    btn.innerHTML=`${drawCharSVG(c, emotions[0], true)}<span>${c.name}</span>`;
+    btn.onclick=()=>{
+      selectedChar=c;
+      document.querySelectorAll('.char-pick-btn').forEach(b=>b.classList.remove('selected'));
+      btn.classList.add('selected');
+    };
+    el.appendChild(btn);
+  });
+}
+
+// BUILD LEARN CARDS
+function buildLearnCards(){
+  const el=document.getElementById('learn-cards');
+  el.innerHTML='';
+  emotions.forEach(e=>{
+    const card=document.createElement('div');
+    card.className='learn-card';
+    card.innerHTML=`<div class="lc-emoji">${e.emoji}</div><div class="lc-name">${e.name}</div><div class="lc-example">${e.scenario}</div>`;
+    el.appendChild(card);
+  });
+}
+
+// MODE PICKER
+document.querySelectorAll('.mode-pick-btn').forEach(btn=>{
+  btn.onclick=()=>{
+    selectedMode=btn.dataset.mode;
+    document.querySelectorAll('.mode-pick-btn').forEach(b=>b.classList.remove('selected'));
+    btn.classList.add('selected');
+  };
+});
+
+function shuffle(a){return [...a].sort(()=>Math.random()-0.5);}
+
+function buildQuestions(){
+  const pool=shuffle(emotions).slice(0,8);
+  questions=pool.map(e=>{
+    const wrongs=shuffle(emotions.filter(x=>x.name!==e.name));
+    const count=selectedMode==='easy'?1:3;
+    return {...e, options:shuffle([e,...wrongs.slice(0,count)])};
+  });
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function startGame(){
+  score=0;streak=0;bestStreak=0;current=0;missedEmotions={};
+  buildQuestions();
+  showScreen('game-screen');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  answered=false;
+  const q=questions[current];
+  const total=questions.length;
+  document.getElementById('progress-fill').style.width=`${(current/total)*100}%`;
+  document.getElementById('feedback').textContent='';
+  document.getElementById('feedback').className='';
+  document.getElementById('next-btn').style.display='none';
+
+  const lvl = score<20?'Beginner':score<50?'Explorer':'Expert';
+  document.getElementById('level-name').textContent=lvl;
+  document.getElementById('score-display').textContent=score;
+
+  const svgWrap=document.getElementById('char-stage');
+  svgWrap.innerHTML=drawCharSVG(selectedChar,q)+`<div class="char-label">${selectedChar.name}</div>`;
+
+  const scen=document.getElementById('scenario-box');
+  if(selectedMode==='hard'){
+    scen.classList.remove('hidden');
+    scen.textContent='📖 '+q.scenario;
+  } else {
+    scen.classList.add('hidden');
+  }
+  document.getElementById('hint-text').textContent='How is this friend feeling?';
+  document.getElementById('body-clue').textContent=selectedMode==='hard'?'👀 Clue: '+q.bodyClue:'';
+
+  const grid=document.getElementById('choices');
+  grid.className=selectedMode==='easy'?'two-col':'four-col';
+  grid.innerHTML='';
+  q.options.forEach(opt=>{
+    const btn=document.createElement('button');
+    btn.className='choice-btn';
+    btn.innerHTML=`<span class="choice-emoji">${opt.emoji}</span><span>${opt.name}</span>`;
+    btn.onclick=()=>handleAnswer(opt.name,btn,q);
+    grid.appendChild(btn);
+  });
+}
+
+function handleAnswer(chosen, btn, q){
+  if(answered) return;
+  answered=true;
+  const correct=chosen===q.name;
+  document.querySelectorAll('.choice-btn').forEach(b=>{
+    b.classList.add('disabled');
+    if(b.querySelector('span:last-child').textContent===q.name) b.classList.add('correct');
+  });
+  if(!correct){ btn.classList.add('wrong'); missedEmotions[q.name]=(missedEmotions[q.name]||0)+1; }
+
+  const fc=document.getElementById('face-card');
+  const fb=document.getElementById('feedback');
+  if(correct){
+    const pts=selectedMode==='easy'?10:selectedMode==='medium'?15:20;
+    score+=pts; streak++;
+    if(streak>bestStreak) bestStreak=streak;
+    document.getElementById('score-display').textContent=score;
+    fb.textContent='🌟 Wonderful! That is '+q.name+'!';
+    fb.className='good';
+    playTone('correct');
+    if(!calmMode){ fc.classList.add('bounce'); setTimeout(()=>fc.classList.remove('bounce'),450); }
+  } else {
+    streak=0;
+    fb.innerHTML=`💡 ${q.bodyClue} The answer is <strong>${q.name}</strong>.`;
+    fb.className='oops';
+    playTone('wrong');
+    if(!calmMode){ fc.classList.add('shake'); setTimeout(()=>fc.classList.remove('shake'),400); }
+  }
+  document.getElementById('next-btn').style.display='block';
+}
+
+document.getElementById('next-btn').onclick=()=>{
+  current++;
+  if(current<questions.length) renderQuestion();
+  else showEnd();
+};
+
+function showEnd(){
+  showScreen('end-screen');
+  const total=questions.length;
+  const correct=questions.filter((q,i)=>!missedEmotions[q.name]).length;
+  const pct=score/(total*(selectedMode==='easy'?10:selectedMode==='medium'?15:20));
+
+  document.getElementById('final-score').textContent=score;
+  document.getElementById('final-correct').textContent=correct+'/'+total;
+  document.getElementById('final-streak').textContent=bestStreak;
+
+  let trophy,msg,sub,starsHTML;
+  if(pct>=0.9){ trophy='🏆';msg='Perfect!';sub='You are a Feelings Expert!';starsHTML='⭐⭐⭐⭐⭐'; playTone('cheer'); launchConfetti(); }
+  else if(pct>=0.7){ trophy='🎉';msg='Amazing!';sub='You are doing so well!';starsHTML='⭐⭐⭐⭐'; playTone('cheer'); }
+  else if(pct>=0.5){ trophy='😊';msg='Good job!';sub='Keep practising, you are getting better!';starsHTML='⭐⭐⭐'; }
+  else{ trophy='💪';msg='Keep going!';sub='Every time you play you learn more!';starsHTML='⭐⭐'; }
+
+  document.getElementById('end-trophy').textContent=trophy;
+  document.getElementById('end-msg').textContent=msg;
+  document.getElementById('end-sub').textContent=sub;
+  document.getElementById('end-stars-row').innerHTML=starsHTML;
+
+  const ml=document.getElementById('missed-list');
+  ml.innerHTML='';
+  const missed=Object.entries(missedEmotions).sort((a,b)=>b[1]-a[1]);
+  if(missed.length===0){
+    ml.innerHTML='<div style="font-size:14px;color:var(--green);font-weight:700;">🎉 No emotions missed! Perfect round!</div>';
+  } else {
+    missed.forEach(([name,count])=>{
+      const e=emotions.find(x=>x.name===name);
+      const div=document.createElement('div');
+      div.className='missed-item';
+      div.innerHTML=`<span class="mi-emoji">${e.emoji}</span><div class="mi-info"><div class="mi-name">${name}</div><div class="mi-tip">${e.tip}</div></div><span class="mi-count">missed ${count}x</span>`;
+      ml.appendChild(div);
+    });
+  }
+}
+
+document.getElementById('parent-toggle').onclick=()=>{
+  const c=document.getElementById('parent-content');
+  const icon=document.getElementById('toggle-icon');
+  c.classList.toggle('open');
+  icon.textContent=c.classList.contains('open')?'▲':'▼';
+};
+
+document.getElementById('play-again-btn').onclick=startGame;
+document.getElementById('back-home-btn').onclick=()=>showScreen('welcome');
+document.getElementById('start-btn').onclick=startGame;
+document.getElementById('learn-play-btn').onclick=startGame;
+
+document.getElementById('learn-btn').onclick=()=>{
+  const active=document.querySelector('.screen.active').id;
+  if(active==='learn') showScreen('welcome');
+  else { buildLearnCards(); showScreen('learn'); }
+  document.getElementById('learn-btn').classList.toggle('active',document.querySelector('.screen.active').id==='learn');
+};
+
+document.getElementById('sound-btn').onclick=()=>{
+  soundOn=!soundOn;
+  document.getElementById('sound-btn').textContent=soundOn?'🔊':'🔇';
+};
+
+document.getElementById('calm-btn').onclick=()=>{
+  calmMode=!calmMode;
+  document.body.classList.toggle('calm',calmMode);
+  document.getElementById('calm-btn').classList.toggle('active',calmMode);
+};
+
+document.getElementById('hc-btn').onclick=()=>{
+  highContrast=!highContrast;
+  document.body.classList.toggle('hc',highContrast);
+  document.getElementById('hc-btn').classList.toggle('active',highContrast);
+};
+
+buildCharPicker();
+buildLearnCards();
+</script>
+
+<script>
+// Service Worker for offline support
+if('serviceWorker' in navigator) {
+  const sw = `
+    const CACHE = 'feelings-friends-v1';
+    const ASSETS = [self.location.pathname];
+    self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))));
+    self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));
+  `;
+  const blob = new Blob([sw], {type:'application/javascript'});
+  const swURL = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swURL).catch(()=>{});
+}
+
+// Install prompt banner
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  showInstallBanner();
+});
+
+function showInstallBanner() {
+  const banner = document.getElementById('install-banner');
+  if(banner) banner.style.display = 'flex';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.getElementById('install-btn');
+  const dismiss = document.getElementById('install-dismiss');
+  if(btn) btn.addEventListener('click', async () => {
+    if(deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('install-banner').style.display = 'none';
+    }
+  });
+  if(dismiss) dismiss.addEventListener('click', () => {
+    document.getElementById('install-banner').style.display = 'none';
+  });
+});
+
+window.addEventListener('appinstalled', () => {
+  const banner = document.getElementById('install-banner');
+  if(banner) banner.style.display = 'none';
+});
+</script>
+</body>
+</html>
