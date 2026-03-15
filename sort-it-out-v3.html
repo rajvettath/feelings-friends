@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="Sort It Out!"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="theme-color" content="#FF6B6B"/>
+<meta name="description" content="A fun sorting game for children"/>
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQwIiBmaWxsPSIjRkY2QjZCIi8+PHRleHQgeD0iOTYiIHk9IjEyNSIgZm9udC1zaXplPSIxMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCflLc8L3RleHQ+PHRleHQgeD0iOTYiIHk9IjE3NSIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LWZhbWlseT0iQXJpYWwiPlNvcnQgSXQgT3V0PC90ZXh0Pjwvc3ZnPg=="/>
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIlNvcnQgSXQgT3V0ISIsICJzaG9ydF9uYW1lIjogIlNvcnQgSXQgT3V0IiwgImRlc2NyaXB0aW9uIjogIkEgZnVuIHBhdHRlcm4gc29ydGluZyBnYW1lIGZvciBjaGlsZHJlbiIsICJzdGFydF91cmwiOiAiLiIsICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLCAiYmFja2dyb3VuZF9jb2xvciI6ICIjRkZGOEYwIiwgInRoZW1lX2NvbG9yIjogIiNGRjZCNkIiLCAib3JpZW50YXRpb24iOiAicG9ydHJhaXQtcHJpbWFyeSIsICJpY29ucyI6IFt7InNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUI0Yld4dWN6MGlhSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM5emRtY2lJSFpwWlhkQ2IzZzlJakFnTUNBeE9USWdNVGt5SWo0OGNtVmpkQ0IzYVdSMGFEMGlNVGt5SWlCb1pXbG5hSFE5SWpFNU1pSWdjbmc5SWpRd0lpQm1hV3hzUFNJalJrWTJRalpDSWk4K1BIUmxlSFFnZUQwaU9UWWlJSGs5SWpFeU5TSWdabTl1ZEMxemFYcGxQU0l4TURBaUlIUmxlSFF0WVc1amFHOXlQU0p0YVdSa2JHVWlQdkNmbExjOEwzUmxlSFErUEhSbGVIUWdlRDBpT1RZaUlIazlJakUzTlNJZ1ptOXVkQzF6YVhwbFBTSXlNaUlnWm05dWRDMTNaV2xuYUhROUltSnZiR1FpSUhSbGVIUXRZVzVqYUc5eVBTSnRhV1JrYkdVaUlHWnBiR3c5SW5kb2FYUmxJaUJtYjI1MExXWmhiV2xzZVQwaVFYSnBZV3dpUGxOdmNuUWdTWFFnVDNWMFBDOTBaWGgwUGp3dmMzWm5QZz09IiwgInNpemVzIjogIjE5MngxOTIiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIn0sIHsic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owaWFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jaUlIWnBaWGRDYjNnOUlqQWdNQ0ExTVRJZ05URXlJajQ4Y21WamRDQjNhV1IwYUQwaU5URXlJaUJvWldsbmFIUTlJalV4TWlJZ2NuZzlJakV3TUNJZ1ptbHNiRDBpSTBaR05rSTJRaUl2UGp4MFpYaDBJSGc5SWpJMU5pSWdlVDBpTXpNd0lpQm1iMjUwTFhOcGVtVTlJakkyTUNJZ2RHVjRkQzFoYm1Ob2IzSTlJbTFwWkdSc1pTSSs4SitVdHp3dmRHVjRkRDQ4ZEdWNGRDQjRQU0l5TlRZaUlIazlJalEyTUNJZ1ptOXVkQzF6YVhwbFBTSTFOaUlnWm05dWRDMTNaV2xuYUhROUltSnZiR1FpSUhSbGVIUXRZVzVqYUc5eVBTSnRhV1JrYkdVaUlHWnBiR3c5SW5kb2FYUmxJaUJtYjI1MExXWmhiV2xzZVQwaVFYSnBZV3dpUGxOdmNuUWdTWFFnVDNWMFBDOTBaWGgwUGp3dmMzWm5QZz09IiwgInNpemVzIjogIjUxMng1MTIiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIn1dfQ=="/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>Sort It Out!</title>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="Sort It Out!"/>
+<meta name="theme-color" content="#FF6B6B"/>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#FFF8F0;--card:#FFFFFF;--text:#2D1B69;--text2:#7C6E9E;
+  --border:#E8DEFF;--cream:#FFF3E0;
+  --r:#FF6B6B;--rl:#FFF0F0;
+  --b:#4ECDC4;--bl:#E0FAFA;
+  --g:#95E17A;--gl:#EDFCE6;
+  --y:#FFD93D;--yl:#FFFBE0;
+  --p:#C084FC;--pl:#F5EEFF;
+  --o:#FFA94D;--ol:#FFF4E6;
+  --pk:#FF8FAB;--pkl:#FFF0F4;
+  --t:#67E8F9;--tl:#E0FAFF;
+  --radius:24px;--radius-sm:16px;--radius-xs:10px;
+}
+.hc{--bg:#0A0A0A;--card:#161616;--text:#FFFFFF;--text2:#AAAAAA;--border:#333;--cream:#111;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* ── DECORATIVE BG DOTS ── */
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle,#E8DEFF 1.5px,transparent 1.5px);background-size:32px 32px;opacity:.35;pointer-events:none;z-index:0;}
+.hc body::before{opacity:.08;}
+
+/* ── TOP BAR ── */
+#topbar{position:sticky;top:0;z-index:200;background:var(--card);border-bottom:2px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;}
+#logo{font-family:'Fredoka One',cursive;font-size:22px;color:var(--r);letter-spacing:.5px;}
+#logo span{color:var(--b);}
+#ctrls{display:flex;gap:6px;}
+.ctrl{width:38px;height:38px;border-radius:50%;border:2px solid var(--border);background:var(--bg);cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s;font-family:'Nunito',sans-serif;}
+.ctrl:hover{transform:scale(1.12);}
+.ctrl.on{background:var(--gl);border-color:var(--g);}
+
+/* ── SCREENS ── */
+.screen{display:none;position:relative;z-index:1;}
+.screen.active{display:block;}
+
+/* ══════════════════════════════
+   WELCOME
+══════════════════════════════ */
+#welcome{max-width:560px;margin:0 auto;padding:20px 16px 32px;}
+.w-hero{text-align:center;margin-bottom:22px;}
+.w-hero h1{font-family:'Fredoka One',cursive;font-size:36px;color:var(--r);line-height:1.1;margin-bottom:6px;}
+.w-hero p{font-size:14px;color:var(--text2);line-height:1.6;}
+.buddy-row{display:flex;gap:10px;justify-content:center;margin:14px 0;}
+.buddy-pick{width:64px;height:64px;border-radius:50%;border:3px solid var(--border);cursor:pointer;font-size:32px;display:flex;align-items:center;justify-content:center;background:var(--card);transition:all .15s;}
+.buddy-pick:hover{transform:scale(1.1);}
+.buddy-pick.sel{border-color:var(--r);background:var(--rl);transform:scale(1.12);}
+.sec-lbl{font-size:11px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;}
+#cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+.cat-btn{padding:13px 10px;background:var(--card);border:2.5px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;text-align:center;transition:all .2s;font-family:'Nunito',sans-serif;}
+.cat-btn:hover{transform:translateY(-3px);border-color:var(--r);}
+.cat-btn.sel{border-color:var(--r);background:var(--rl);}
+.cat-icon{font-size:30px;margin-bottom:4px;}
+.cat-name{font-size:13px;font-weight:800;color:var(--text);}
+.cat-desc{font-size:11px;color:var(--text2);margin-top:2px;}
+#lvl-row{display:flex;gap:8px;margin-bottom:18px;}
+.lvl-btn{flex:1;padding:13px 6px;background:var(--card);border:2.5px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;text-align:center;font-family:'Nunito',sans-serif;transition:all .15s;}
+.lvl-btn:hover{border-color:var(--p);}
+.lvl-btn.sel{border-color:var(--p);background:var(--pl);}
+.lvl-icon{font-size:22px;}
+.lvl-name{font-size:13px;font-weight:800;color:var(--text);}
+.lvl-hint{font-size:10px;color:var(--text2);margin-top:2px;}
+.opt-row{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius-sm);margin-bottom:10px;}
+.opt-lbl{font-size:13px;font-weight:700;color:var(--text);}
+.opt-desc{font-size:11px;color:var(--text2);margin-top:1px;}
+.toggle-wrap{display:flex;align-items:center;gap:8px;}
+.tog{width:46px;height:25px;border-radius:13px;background:var(--border);border:none;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0;}
+.tog.on{background:var(--p);}
+.tog::after{content:'';position:absolute;width:19px;height:19px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .2s;}
+.tog.on::after{transform:translateX(21px);}
+#start-btn{width:100%;padding:17px;font-size:19px;font-weight:900;background:var(--r);color:#fff;border:none;border-radius:var(--radius);cursor:pointer;font-family:'Fredoka One',cursive;transition:transform .15s;letter-spacing:.5px;margin-top:8px;}
+#start-btn:hover{transform:scale(1.02);}
+/* BADGES on welcome */
+#badge-preview{margin-bottom:20px;}
+#badge-row{display:flex;gap:8px;flex-wrap:wrap;}
+.badge-chip{display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:20px;border:1.5px solid var(--border);background:var(--card);font-size:12px;font-weight:700;color:var(--text2);}
+.badge-chip.earned{background:var(--yl);border-color:var(--y);color:#7a5200;}
+.badge-chip .bi{font-size:16px;}
+
+/* ══════════════════════════════
+   LEARN MODE
+══════════════════════════════ */
+#learn-screen{max-width:500px;margin:0 auto;padding:20px 16px;}
+#learn-header{text-align:center;margin-bottom:16px;}
+#learn-title{font-family:'Fredoka One',cursive;font-size:24px;color:var(--p);margin-bottom:4px;}
+#learn-sub{font-size:13px;color:var(--text2);}
+#learn-card{background:var(--card);border:2.5px solid var(--border);border-radius:var(--radius);padding:28px 20px;text-align:center;margin-bottom:16px;transition:transform .3s;}
+#learn-card.reveal{animation:cardReveal .5s ease;}
+@keyframes cardReveal{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+#learn-emoji{font-size:80px;line-height:1;margin-bottom:10px;}
+#learn-item-name{font-family:'Fredoka One',cursive;font-size:26px;color:var(--text);margin-bottom:6px;}
+#learn-bin-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:20px;font-size:14px;font-weight:800;margin-bottom:10px;}
+#learn-fun-fact{font-size:13px;color:var(--text2);line-height:1.5;font-style:italic;}
+#learn-progress{height:6px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:14px;}
+#learn-prog-fill{height:100%;background:var(--p);border-radius:10px;transition:width .4s ease;}
+#learn-prog-lbl{font-size:11px;color:var(--text2);text-align:center;margin-bottom:14px;}
+#learn-nav{display:flex;gap:10px;}
+#learn-prev,#learn-next,#learn-play{flex:1;padding:13px;font-size:15px;font-weight:900;border:none;border-radius:var(--radius-sm);cursor:pointer;font-family:'Nunito',sans-serif;transition:transform .15s;}
+#learn-prev{background:var(--card);color:var(--text);border:1.5px solid var(--border);}
+#learn-next{background:var(--p);color:#fff;}
+#learn-play{background:var(--g);color:#fff;display:none;}
+#learn-prev:hover,#learn-next:hover,#learn-play:hover{transform:scale(1.02);}
+
+/* ══════════════════════════════
+   PREVIEW SCREEN
+══════════════════════════════ */
+#preview{max-width:520px;margin:0 auto;padding:20px 16px;text-align:center;}
+#prev-title{font-family:'Fredoka One',cursive;font-size:24px;color:var(--b);margin-bottom:6px;}
+#prev-sub{font-size:13px;color:var(--text2);margin-bottom:18px;line-height:1.5;}
+#preview-bins{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:20px;}
+.prev-bin{padding:14px 16px;border-radius:var(--radius-sm);border:2.5px solid;text-align:center;min-width:110px;transition:transform .2s;}
+.prev-bin:hover{transform:translateY(-2px);}
+.prev-bin-icon{font-size:30px;}
+.prev-bin-name{font-size:13px;font-weight:800;margin-top:5px;}
+.prev-examples{font-size:24px;margin-top:5px;letter-spacing:4px;}
+#prev-go{width:100%;padding:16px;font-size:18px;font-weight:900;background:var(--g);color:#fff;border:none;border-radius:var(--radius);cursor:pointer;font-family:'Fredoka One',cursive;transition:transform .15s;letter-spacing:.5px;}
+#prev-go:hover{transform:scale(1.02);}
+
+/* ══════════════════════════════
+   GAME SCREEN
+══════════════════════════════ */
+#game{max-width:580px;margin:0 auto;padding:12px 14px 24px;}
+
+/* HUD */
+#hud{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap;}
+.hpill{display:flex;align-items:center;gap:4px;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:800;font-family:'Nunito',sans-serif;}
+#hp-lvl{background:var(--pl);color:#5b21b6;}
+#hp-score{background:var(--yl);color:#7a5200;}
+#hp-streak{background:var(--ol);color:#7c3100;}
+#hp-round{background:var(--bl);color:#0e7490;}
+
+/* PROGRESS */
+#prog-wrap{margin-bottom:8px;}
+#prog-track{height:10px;background:var(--border);border-radius:10px;overflow:hidden;}
+#prog-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--p),var(--r));transition:width .4s ease;}
+#prog-txt{font-size:11px;color:var(--text2);text-align:right;margin-top:3px;}
+
+/* TIMER */
+#timer-wrap{display:none;margin-bottom:8px;}
+#timer-track{height:12px;background:var(--border);border-radius:10px;overflow:hidden;}
+#timer-fill{height:100%;border-radius:10px;transition:width .25s linear;}
+#timer-lbl{font-size:12px;font-weight:800;text-align:center;margin-top:3px;}
+
+/* STARS */
+#stars-row{display:flex;justify-content:center;gap:4px;margin-bottom:10px;}
+.gstar{font-size:22px;opacity:.18;transition:opacity .3s,transform .4s;}
+.gstar.lit{opacity:1;transform:scale(1.2);}
+
+/* BUDDY */
+#buddy-wrap{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius-sm);margin-bottom:10px;}
+#buddy-face{font-size:34px;transition:transform .3s;}
+#buddy-face.cheer{animation:buddyCheer .5s ease;}
+#buddy-face.sad{animation:buddySad .4s ease;}
+@keyframes buddyCheer{0%{transform:scale(1)}30%{transform:scale(1.4) rotate(15deg)}60%{transform:scale(.9)}100%{transform:scale(1)}}
+@keyframes buddySad{0%{transform:scale(1)}50%{transform:scale(.8) rotate(-10deg)}100%{transform:scale(1)}}
+#buddy-msg{font-size:13px;font-weight:700;color:var(--text);line-height:1.4;}
+
+/* INSTRUCTION */
+#instr{text-align:center;font-size:14px;font-weight:800;color:var(--text);padding:9px 12px;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius-sm);margin-bottom:10px;}
+
+/* ITEMS */
+#items-area{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px;background:var(--card);border:2px solid var(--border);border-radius:var(--radius);margin-bottom:12px;min-height:108px;}
+.item{width:74px;height:74px;border-radius:var(--radius-sm);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:3px solid var(--border);background:var(--bg);transition:transform .15s,border-color .15s,box-shadow .15s;user-select:none;position:relative;}
+.item:hover{transform:scale(1.08);border-color:var(--r);}
+.item.sel{border-color:var(--r);background:var(--rl);transform:scale(1.12);box-shadow:0 0 0 4px rgba(255,107,107,.2);}
+.item.placed{opacity:.28;pointer-events:none;transform:scale(.88);}
+.item.dragging{opacity:.5;transform:scale(1.18);cursor:grabbing;}
+.item-e{font-size:32px;line-height:1;}
+.item-n{font-size:9px;font-weight:800;color:var(--text2);text-align:center;line-height:1.2;}
+.item.wanim{animation:itemWrong .38s ease;}
+.item.ranim{animation:itemRight .38s ease;}
+@keyframes itemWrong{0%{transform:translateX(0) scale(1.12)}25%{transform:translateX(-9px) scale(1.12)}75%{transform:translateX(9px) scale(1.12)}100%{transform:translateX(0) scale(1.12)}}
+@keyframes itemRight{0%{transform:scale(1.12)}40%{transform:scale(1.35)}70%{transform:scale(.92)}100%{transform:scale(.88)}}
+
+/* BINS */
+#bins-area{display:grid;gap:10px;margin-bottom:10px;}
+#bins-area.b2{grid-template-columns:1fr 1fr;}
+#bins-area.b3{grid-template-columns:1fr 1fr 1fr;}
+#bins-area.b4{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;}
+.bin{border-radius:var(--radius-sm);border:2.5px dashed;padding:11px 8px;min-height:96px;cursor:pointer;transition:transform .2s,border-style .15s;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;overflow:hidden;}
+.bin:hover,.bin.dov{transform:scale(1.05);border-style:solid;}
+.bin.banim{animation:binPop .42s ease;}
+@keyframes binPop{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+.bin-face{font-size:28px;transition:transform .3s;}
+.bin.happy .bin-face{animation:faceHappy .5s ease;}
+.bin.surprised .bin-face{animation:faceSurp .35s ease;}
+@keyframes faceHappy{0%{transform:scale(1)}40%{transform:scale(1.4) rotate(12deg)}100%{transform:scale(1)}}
+@keyframes faceSurp{0%{transform:scale(1)}50%{transform:scale(.7)}100%{transform:scale(1)}}
+.bin-lbl{font-size:12px;font-weight:800;text-align:center;}
+.bin-cnt{font-size:10px;font-weight:700;margin-top:1px;}
+.bin-placed{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;margin-top:3px;}
+.bmini{font-size:16px;line-height:1;}
+.bin-particles{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;}
+
+/* FEEDBACK */
+#fb{min-height:42px;text-align:center;font-size:14px;font-weight:800;padding:0 10px;transition:opacity .2s;}
+#fb.good{color:#15803d;}
+#fb.oops{color:#b91c1c;}
+
+#next-btn{display:none;width:100%;padding:15px;font-size:17px;font-weight:900;background:var(--p);color:#fff;border:none;border-radius:var(--radius);cursor:pointer;font-family:'Fredoka One',cursive;transition:transform .15s;letter-spacing:.5px;}
+#next-btn:hover{transform:scale(1.02);}
+
+/* ══════════════════════════════
+   END SCREEN
+══════════════════════════════ */
+#end{max-width:520px;margin:0 auto;padding:22px 16px;text-align:center;}
+#end-buddy{font-size:72px;margin-bottom:6px;animation:endBounce 1s ease infinite alternate;}
+@keyframes endBounce{0%{transform:translateY(0)}100%{transform:translateY(-10px)}}
+#end-stars{display:flex;justify-content:center;gap:5px;font-size:30px;margin:8px 0;}
+#end-title{font-family:'Fredoka One',cursive;font-size:30px;color:var(--r);margin-bottom:4px;}
+#end-sub{font-size:14px;color:var(--text2);margin-bottom:18px;line-height:1.5;}
+#end-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:18px;}
+.estat{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:13px 6px;text-align:center;}
+.eval{font-family:'Fredoka One',cursive;font-size:28px;color:var(--p);}
+.elbl{font-size:10px;color:var(--text2);margin-top:2px;font-weight:700;}
+/* NEW BADGES EARNED */
+#new-badges{margin-bottom:18px;display:none;}
+#new-badges h3{font-size:14px;font-weight:800;color:var(--text);margin-bottom:8px;}
+#new-badges-list{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+.new-badge{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 14px;background:var(--yl);border:2px solid var(--y);border-radius:var(--radius-sm);animation:badgePop .5s ease;}
+@keyframes badgePop{0%{transform:scale(0) rotate(-20deg)}70%{transform:scale(1.15) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
+.new-badge .nbi{font-size:28px;}
+.new-badge .nbn{font-size:11px;font-weight:800;color:#7a5200;text-align:center;}
+#end-btns{display:flex;gap:10px;}
+#btn-again,#btn-home{flex:1;padding:14px;font-size:15px;font-weight:900;border:none;border-radius:var(--radius);cursor:pointer;font-family:'Fredoka One',cursive;transition:transform .15s;letter-spacing:.4px;}
+#btn-again{background:var(--r);color:#fff;}
+#btn-home{background:var(--card);color:var(--text);border:1.5px solid var(--border);}
+#btn-again:hover,#btn-home:hover{transform:scale(1.02);}
+
+/* CONFETTI */
+#conf-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;}
+/* DRAG GHOST */
+#dg{position:fixed;pointer-events:none;z-index:9999;display:none;font-size:50px;transform:translate(-50%,-50%);}
+
+/* MOBILE */
+@media(max-width:480px){
+  #logo{font-size:18px;}
+  .item{width:66px;height:66px;}.item-e{font-size:28px;}
+  #bins-area.b3{grid-template-columns:1fr 1fr 1fr;}
+  #bins-area.b4{grid-template-columns:1fr 1fr;}
+  .bin{min-height:84px;padding:9px 6px;}
+  .w-hero h1{font-size:28px;}
+  #cat-grid{gap:8px;}
+}
+@media(max-width:360px){
+  .item{width:58px;height:58px;}.item-e{font-size:24px;}
+  .bin{min-height:76px;}
+}
+
+/* ── TABLET (600px+) ── */
+@media(min-width:600px){
+  #topbar{padding:14px 28px;}
+  #logo{font-size:24px;}
+  .ctrl{width:44px;height:44px;font-size:20px;}
+  #welcome{max-width:700px;padding:32px 28px;}
+  .w-hero h1{font-size:40px;}
+  .w-hero p{font-size:17px;}
+  #cat-grid{grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;}
+  .cat-icon{font-size:34px;}
+  .buddy-pick{width:76px;height:76px;font-size:38px;}
+  #lvl-row{gap:14px;}
+  .lvl-btn{padding:16px 12px;}
+  .lvl-icon{font-size:26px;}
+  #start-btn{padding:20px;font-size:20px;}
+  #preview{max-width:640px;}
+  #learn-screen{max-width:580px;}
+  #learn-emoji{font-size:96px;}
+  #learn-item-name{font-size:30px;}
+  #game{max-width:720px;padding:16px 28px 28px;}
+  .hpill{font-size:14px;padding:7px 14px;}
+  #items-area{padding:18px;gap:14px;}
+  .item{width:86px;height:86px;}
+  .item-e{font-size:40px;}
+  .item-n{font-size:11px;}
+  #bins-area{gap:14px;}
+  .bin{min-height:112px;padding:14px 10px;}
+  .bin-face{font-size:34px;}
+  .bin-lbl{font-size:14px;}
+  #end{max-width:640px;}
+  .eval{font-size:32px;}
+  #end-buddy{font-size:88px;}
+  #end-title{font-size:34px;}
+}
+@media(min-width:1024px){
+  #welcome{max-width:860px;}
+  #cat-grid{grid-template-columns:repeat(4,1fr);}
+  #game{max-width:900px;}
+  .item{width:96px;height:96px;}
+  .item-e{font-size:46px;}
+  #bins-area.b4{grid-template-columns:1fr 1fr 1fr 1fr;}
+}
+
+/* Safe area for notched phones */
+#topbar{
+  padding-left:max(16px,env(safe-area-inset-left));
+  padding-right:max(16px,env(safe-area-inset-right));
+}
+body{padding-bottom:env(safe-area-inset-bottom);}
+</style>
+</head>
+<body>
+<canvas id="conf-canvas"></canvas>
+<div id="install-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:300;background:#FF6B6B;color:white;padding:12px 16px;align-items:center;gap:10px;box-shadow:0 -2px 16px rgba(0,0,0,.15);font-family:inherit;">
+  <span style="font-size:24px">🔷</span>
+  <div style="flex:1"><div style="font-size:14px;font-weight:800">Add to Home Screen</div><div style="font-size:11px;opacity:.85">Play offline, anytime!</div></div>
+  <button id="install-btn" style="background:white;color:#FF6B6B;border:none;border-radius:20px;padding:7px 16px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;">Install</button>
+  <button id="install-dismiss" style="background:transparent;border:none;color:white;font-size:20px;cursor:pointer;padding:0 4px;">✕</button>
+</div>
+<div id="dg"></div>
+
+<div id="topbar">
+  <div id="logo">Sort It <span>Out!</span></div>
+  <div id="ctrls">
+    <button class="ctrl" id="btn-snd" title="Sound">🔊</button>
+    <button class="ctrl" id="btn-learn" title="Learn mode">📖</button>
+    <button class="ctrl" id="btn-calm" title="Calm mode">🌿</button>
+    <button class="ctrl" id="btn-hc" title="High contrast">👁</button>
+  </div>
+</div>
+
+<!-- WELCOME -->
+<div id="welcome" class="screen active">
+  <div class="w-hero">
+    <h1>Sort It Out! 🔷</h1>
+    <p>Sort items into the right bins and earn badges!<br>Choose your buddy, a category, and let's go!</p>
+  </div>
+
+  <div class="sec-lbl">Choose your buddy</div>
+  <div class="buddy-row" id="buddy-row"></div>
+
+  <div class="sec-lbl">Choose a category</div>
+  <div id="cat-grid"></div>
+
+  <div class="sec-lbl">Choose your level</div>
+  <div id="lvl-row"></div>
+
+  <div class="sec-lbl">Options</div>
+  <div class="opt-row">
+    <div><div class="opt-lbl">Countdown timer</div><div class="opt-desc">Adds a 30s timer in Hard mode</div></div>
+    <button class="tog" id="tog-timer"></button>
+  </div>
+  <div class="opt-row">
+    <div><div class="opt-lbl">Learn mode first</div><div class="opt-desc">See each item & its bin before playing</div></div>
+    <button class="tog" id="tog-learn"></button>
+  </div>
+
+  <div class="sec-lbl" style="margin-top:16px">Your badges</div>
+  <div id="badge-preview"><div id="badge-row"></div></div>
+
+  <div id="ios-tip" style="display:none;margin-bottom:14px;padding:10px 14px;background:#FFF0F0;border-radius:12px;font-size:12px;color:#c0392b;line-height:1.5;">
+  <strong>📱 iPhone/iPad:</strong> Tap the Share button <strong>⎋</strong> then <strong>"Add to Home Screen"</strong> to install this game!
+</div>
+<button id="start-btn">Let's Sort! 🎮</button>
+</div>
+
+<!-- LEARN SCREEN -->
+<div id="learn-screen" class="screen">
+  <div id="learn-header">
+    <div id="learn-title">Learn the items!</div>
+    <div id="learn-sub">See each item and where it belongs before you play.</div>
+  </div>
+  <div id="learn-progress"><div id="learn-prog-fill" style="width:0%"></div></div>
+  <div id="learn-prog-lbl">1 of 1</div>
+  <div id="learn-card">
+    <div id="learn-emoji">🍎</div>
+    <div id="learn-item-name">Apple</div>
+    <div id="learn-bin-badge">🔴 Red</div>
+    <div id="learn-fun-fact"></div>
+  </div>
+  <div id="learn-nav">
+    <button id="learn-prev">← Back</button>
+    <button id="learn-next">Next →</button>
+    <button id="learn-play">Play Now! ▶</button>
+  </div>
+</div>
+
+<!-- PREVIEW -->
+<div id="preview" class="screen">
+  <div id="prev-title">Get ready!</div>
+  <div id="prev-sub">Here are your bins for this round. Take a look before you start!</div>
+  <div id="preview-bins"></div>
+  <button id="prev-go">I'm Ready! ▶</button>
+</div>
+
+<!-- GAME -->
+<div id="game" class="screen">
+  <div id="hud">
+    <div class="hpill" id="hp-lvl">⭐ <span id="hl-name">Easy</span></div>
+    <div class="hpill" id="hp-score">🌟 <span id="hs-val">0</span></div>
+    <div class="hpill" id="hp-streak">🔥 <span id="hst-val">0</span></div>
+    <div class="hpill" id="hp-round">Round <span id="hr-val">1/5</span></div>
+  </div>
+  <div id="prog-wrap">
+    <div id="prog-track"><div id="prog-fill" style="width:0%"></div></div>
+    <div id="prog-txt">0 of 0 sorted</div>
+  </div>
+  <div id="timer-wrap">
+    <div id="timer-track"><div id="timer-fill" style="width:100%;background:var(--g)"></div></div>
+    <div id="timer-lbl">30s</div>
+  </div>
+  <div id="stars-row">
+    <span class="gstar" id="gs1">⭐</span><span class="gstar" id="gs2">⭐</span>
+    <span class="gstar" id="gs3">⭐</span><span class="gstar" id="gs4">⭐</span>
+    <span class="gstar" id="gs5">⭐</span>
+  </div>
+  <div id="buddy-wrap">
+    <div id="buddy-face">😊</div>
+    <div id="buddy-msg">Pick an item, then drop it in the right bin!</div>
+  </div>
+  <div id="instr">Tap an item, then tap the right bin!</div>
+  <div id="items-area"></div>
+  <div id="bins-area" class="b2"></div>
+  <div id="fb"></div>
+  <button id="next-btn">Next Round ➜</button>
+</div>
+
+<!-- END -->
+<div id="end" class="screen">
+  <div id="end-buddy">😊</div>
+  <div id="end-stars"></div>
+  <div id="end-title">Well done!</div>
+  <div id="end-sub"></div>
+  <div id="end-stats">
+    <div class="estat"><div class="eval" id="es-score">0</div><div class="elbl">Score</div></div>
+    <div class="estat"><div class="eval" id="es-acc">0%</div><div class="elbl">Accuracy</div></div>
+    <div class="estat"><div class="eval" id="es-streak">0</div><div class="elbl">Best Streak</div></div>
+  </div>
+  <div id="new-badges">
+    <h3>🏅 New badges earned!</h3>
+    <div id="new-badges-list"></div>
+  </div>
+  <div id="end-btns">
+    <button id="btn-again">Play Again 🔄</button>
+    <button id="btn-home">Change Mode 🏠</button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   DATA
+══════════════════════════════════════════ */
+const BUDDIES=[
+  {e:'🐱',name:'Kitty'},{e:'🐶',name:'Pup'},{e:'🐸',name:'Froggy'},
+  {e:'🦊',name:'Foxy'},{e:'🐼',name:'Panda'},{e:'🦄',name:'Uni'}
+];
+
+const BUDDY_MSGS={
+  correct:["Amazing! 🎉","You got it! 🌟","Perfect! ⭐","Yes!! 🥳","Brilliant! 💫","So good! 🎊","Woohoo! 🎈"],
+  wrong:["Almost! Try again 💪","Hmm, look carefully 🤔","Give it another go! 😊","You can do it! 🌈","Keep trying! 💪"],
+  roundDone:["Round done! You rock! 🎉","Amazing round! 🌟","Keep going, superstar! ⭐","You're on fire! 🔥"],
+  perfect:["PERFECT!! You're a genius! 🏆","100%!! Incredible! 🌟","Nothing got past you! 🎯"]
+};
+
+const CATS=[
+  {id:'color',name:'Colours',icon:'🎨',desc:'Sort by colour',
+   bins:[
+     {id:'red',   lbl:'Red',    face:'🥰', col:'#FFF0F0',bdr:'#FF6B6B',tc:'#7f1d1d',ex:['🍎','❤️','🌹']},
+     {id:'blue',  lbl:'Blue',   face:'😎', col:'#E0FAFA',bdr:'#4ECDC4',tc:'#0c4a6e',ex:['🫐','🐳','💙']},
+     {id:'green', lbl:'Green',  face:'🤗', col:'#EDFCE6',bdr:'#95E17A',tc:'#14532d',ex:['🌿','🐢','🍏']},
+     {id:'yellow',lbl:'Yellow', face:'😄', col:'#FFFBE0',bdr:'#FFD93D',tc:'#713f12',ex:['⭐','🌻','🍋']},
+   ],
+   items:[
+     {e:'🍎',n:'Apple',k:'red',fact:'Apples are red fruits!'},{e:'❤️',n:'Heart',k:'red',fact:'Hearts are red symbols of love!'},
+     {e:'🚗',n:'Red car',k:'red',fact:'Some cars are painted red!'},{e:'🌹',n:'Rose',k:'red',fact:'Roses are beautiful red flowers!'},
+     {e:'🫐',n:'Blueberry',k:'blue',fact:'Blueberries are tiny blue fruits!'},{e:'💙',n:'Blue heart',k:'blue',fact:'A blue heart emoji!'},
+     {e:'🐳',n:'Whale',k:'blue',fact:'Whales live in the blue ocean!'},{e:'🧊',n:'Ice',k:'blue',fact:'Ice looks blue in big glaciers!'},
+     {e:'🌿',n:'Leaf',k:'green',fact:'Leaves are green because of chlorophyll!'},{e:'🐢',n:'Turtle',k:'green',fact:'Turtles have green shells!'},
+     {e:'🍏',n:'Green apple',k:'green',fact:'Some apples are green too!'},{e:'🦎',n:'Lizard',k:'green',fact:'Many lizards are bright green!'},
+     {e:'⭐',n:'Star',k:'yellow',fact:'Stars look yellow in the night sky!'},{e:'🌻',n:'Sunflower',k:'yellow',fact:'Sunflowers face the yellow sun!'},
+     {e:'🍋',n:'Lemon',k:'yellow',fact:'Lemons are yellow and very sour!'},{e:'🌟',n:'Glowing star',k:'yellow',fact:'Glowing stars shine bright yellow!'},
+   ]
+  },
+  {id:'size',name:'Sizes',icon:'📏',desc:'Sort by size',
+   bins:[
+     {id:'tiny',  lbl:'Tiny',   face:'🤏', col:'#F5EEFF',bdr:'#C084FC',tc:'#581c87',ex:['🐜','🐝','🐞']},
+     {id:'medium',lbl:'Medium', face:'🙂', col:'#E0FAFF',bdr:'#67E8F9',tc:'#0e7490',ex:['🐰','🦆','🐱']},
+     {id:'big',   lbl:'Big',    face:'😮', col:'#FFF4E6',bdr:'#FFA94D',tc:'#7c3100',ex:['🐻','🦁','🦒']},
+     {id:'giant', lbl:'Giant',  face:'🤯', col:'#EDFCE6',bdr:'#95E17A',tc:'#14532d',ex:['🦕','🐋','🐊']},
+   ],
+   items:[
+     {e:'🐜',n:'Ant',k:'tiny',fact:'Ants are incredibly tiny insects!'},{e:'🐝',n:'Bee',k:'tiny',fact:'Bees are small but very important!'},
+     {e:'🐞',n:'Ladybug',k:'tiny',fact:'Ladybugs are tiny spotted beetles!'},{e:'🦟',n:'Mosquito',k:'tiny',fact:'Mosquitoes are very tiny flies!'},
+     {e:'🐰',n:'Rabbit',k:'medium',fact:'Rabbits are medium-sized fluffy animals!'},{e:'🦆',n:'Duck',k:'medium',fact:'Ducks are medium birds that swim!'},
+     {e:'🐱',n:'Cat',k:'medium',fact:'Cats are medium-sized pets!'},{e:'🦊',n:'Fox',k:'medium',fact:'Foxes are medium clever animals!'},
+     {e:'🐻',n:'Bear',k:'big',fact:'Bears are big powerful animals!'},{e:'🦁',n:'Lion',k:'big',fact:'Lions are big jungle kings!'},
+     {e:'🦒',n:'Giraffe',k:'big',fact:'Giraffes are big with long necks!'},{e:'🦏',n:'Rhino',k:'big',fact:'Rhinos are big armoured animals!'},
+     {e:'🦕',n:'Dinosaur',k:'giant',fact:'Dinosaurs were giant ancient reptiles!'},{e:'🐋',n:'Blue whale',k:'giant',fact:'Blue whales are the biggest animals ever!'},
+     {e:'🐊',n:'Crocodile',k:'giant',fact:'Crocodiles are giant ancient reptiles!'},{e:'🦈',n:'Shark',k:'giant',fact:'Sharks are giant ocean hunters!'},
+   ]
+  },
+  {id:'shape',name:'Shapes',icon:'🔷',desc:'Sort by shape',
+   bins:[
+     {id:'circle',  lbl:'Circles',   face:'⭕', col:'#FFF0F0',bdr:'#FF6B6B',tc:'#7f1d1d',ex:['🌕','⚽','🍩']},
+     {id:'square',  lbl:'Squares',   face:'⬜', col:'#EDFCE6',bdr:'#95E17A',tc:'#14532d',ex:['📦','🎁','📱']},
+     {id:'triangle',lbl:'Triangles', face:'🔺', col:'#FFFBE0',bdr:'#FFD93D',tc:'#713f12',ex:['🔺','🏔️','🎄']},
+     {id:'star',    lbl:'Stars',     face:'⭐', col:'#F5EEFF',bdr:'#C084FC',tc:'#581c87',ex:['⭐','✨','💫']},
+   ],
+   items:[
+     {e:'🌕',n:'Moon',k:'circle',fact:'The moon looks like a big circle!'},{e:'⚽',n:'Football',k:'circle',fact:'Footballs are perfectly round!'},
+     {e:'🍩',n:'Donut',k:'circle',fact:'Donuts have a circular shape!'},{e:'🥏',n:'Frisbee',k:'circle',fact:'Frisbees are flat circles!'},
+     {e:'📦',n:'Box',k:'square',fact:'Boxes have square flat sides!'},{e:'🎁',n:'Gift',k:'square',fact:'Gift boxes are usually square!'},
+     {e:'📱',n:'Phone',k:'square',fact:'Phone screens are square-ish!'},{e:'🖼️',n:'Frame',k:'square',fact:'Picture frames are square!'},
+     {e:'🔺',n:'Triangle',k:'triangle',fact:'This emoji IS a triangle!'},{e:'🏔️',n:'Mountain',k:'triangle',fact:'Mountains look like triangles!'},
+     {e:'🎄',n:'Xmas tree',k:'triangle',fact:'Christmas trees are triangular!'},{e:'🍕',n:'Pizza slice',k:'triangle',fact:'Pizza slices are triangle shaped!'},
+     {e:'⭐',n:'Star',k:'star',fact:'Stars have five pointy tips!'},{e:'✨',n:'Sparkles',k:'star',fact:'Sparkles look like tiny stars!'},
+     {e:'💫',n:'Dizzy',k:'star',fact:'The dizzy emoji has a star shape!'},{e:'🌟',n:'Glow star',k:'star',fact:'Glowing stars are bright and twinkly!'},
+   ]
+  },
+  {id:'animal',name:'Animals',icon:'🐾',desc:'Sort by habitat',
+   bins:[
+     {id:'sea',   lbl:'Sea',    face:'🌊', col:'#E0FAFF',bdr:'#67E8F9',tc:'#0e7490',ex:['🐠','🦈','🐙']},
+     {id:'farm',  lbl:'Farm',   face:'🌾', col:'#EDFCE6',bdr:'#95E17A',tc:'#14532d',ex:['🐄','🐑','🐖']},
+     {id:'jungle',lbl:'Jungle', face:'🌴', col:'#FFF4E6',bdr:'#FFA94D',tc:'#7c3100',ex:['🦁','🐒','🦜']},
+     {id:'arctic',lbl:'Arctic', face:'❄️', col:'#F5EEFF',bdr:'#C084FC',tc:'#581c87',ex:['🐧','🦭','🐻‍❄️']},
+   ],
+   items:[
+     {e:'🐠',n:'Clownfish',k:'sea',fact:'Clownfish live in coral reefs!'},{e:'🐙',n:'Octopus',k:'sea',fact:'Octopuses have eight arms!'},
+     {e:'🦈',n:'Shark',k:'sea',fact:'Sharks are fierce ocean hunters!'},{e:'🐬',n:'Dolphin',k:'sea',fact:'Dolphins are super smart!'},
+     {e:'🐄',n:'Cow',k:'farm',fact:'Cows give us milk!'},{e:'🐑',n:'Sheep',k:'farm',fact:'Sheep give us warm wool!'},
+     {e:'🐖',n:'Pig',k:'farm',fact:'Pigs are actually very clean!'},{e:'🐓',n:'Chicken',k:'farm',fact:'Chickens lay eggs every day!'},
+     {e:'🦁',n:'Lion',k:'jungle',fact:'Lions are the kings of the jungle!'},{e:'🐒',n:'Monkey',k:'jungle',fact:'Monkeys love swinging in trees!'},
+     {e:'🦜',n:'Parrot',k:'jungle',fact:'Parrots can copy what you say!'},{e:'🐆',n:'Cheetah',k:'jungle',fact:'Cheetahs are the fastest land animals!'},
+     {e:'🐧',n:'Penguin',k:'arctic',fact:'Penguins cannot fly but love to swim!'},{e:'🦭',n:'Seal',k:'arctic',fact:'Seals have thick blubber to stay warm!'},
+     {e:'🐻‍❄️',n:'Polar bear',k:'arctic',fact:'Polar bears have white fur for camouflage!'},{e:'🦊',n:'Arctic fox',k:'arctic',fact:'Arctic foxes turn white in winter!'},
+   ]
+  },
+  {id:'food',name:'Food',icon:'🍎',desc:'Sort by food type',
+   bins:[
+     {id:'fruit', lbl:'Fruits',     face:'😋', col:'#FFF0F4',bdr:'#FF8FAB',tc:'#831843',ex:['🍎','🍌','🍇']},
+     {id:'veg',   lbl:'Vegetables', face:'🥗', col:'#EDFCE6',bdr:'#95E17A',tc:'#14532d',ex:['🥕','🥦','🌽']},
+     {id:'snack', lbl:'Snacks',     face:'🤤', col:'#FFFBE0',bdr:'#FFD93D',tc:'#713f12',ex:['🍪','🧁','🍫']},
+     {id:'drink', lbl:'Drinks',     face:'😊', col:'#E0FAFF',bdr:'#67E8F9',tc:'#0e7490',ex:['🥤','🧃','☕']},
+   ],
+   items:[
+     {e:'🍎',n:'Apple',k:'fruit',fact:'Apples grow on tall trees!'},{e:'🍌',n:'Banana',k:'fruit',fact:'Bananas grow in bunches!'},
+     {e:'🍇',n:'Grapes',k:'fruit',fact:'Grapes grow in big clusters!'},{e:'🍓',n:'Strawberry',k:'fruit',fact:'Strawberries are red and sweet!'},
+     {e:'🥕',n:'Carrot',k:'veg',fact:'Carrots grow underground!'},{e:'🥦',n:'Broccoli',k:'veg',fact:'Broccoli looks like a tiny tree!'},
+     {e:'🌽',n:'Corn',k:'veg',fact:'Corn grows on tall stalks!'},{e:'🥔',n:'Potato',k:'veg',fact:'Potatoes grow under the soil!'},
+     {e:'🍪',n:'Cookie',k:'snack',fact:'Cookies are baked in an oven!'},{e:'🧁',n:'Cupcake',k:'snack',fact:'Cupcakes have yummy frosting!'},
+     {e:'🍫',n:'Chocolate',k:'snack',fact:'Chocolate comes from cocoa beans!'},{e:'🍕',n:'Pizza',k:'snack',fact:'Pizza was invented in Italy!'},
+     {e:'🥤',n:'Soda',k:'drink',fact:'Fizzy drinks have tiny bubbles!'},{e:'🧃',n:'Juice',k:'drink',fact:'Juice is squeezed from fruits!'},
+     {e:'☕',n:'Coffee',k:'drink',fact:'Coffee is made from roasted beans!'},{e:'🍵',n:'Tea',k:'drink',fact:'Tea leaves come from a special plant!'},
+   ]
+  },
+  {id:'vehicle',name:'Vehicles',icon:'🚗',desc:'Sort by how they travel',
+   bins:[
+     {id:'road', lbl:'Road',  face:'🛣️', col:'#F5EEFF',bdr:'#C084FC',tc:'#581c87',ex:['🚗','🚌','🏍️']},
+     {id:'sky',  lbl:'Sky',   face:'☁️', col:'#E0FAFF',bdr:'#67E8F9',tc:'#0e7490',ex:['✈️','🚁','🛸']},
+     {id:'water',lbl:'Water', face:'🌊', col:'#EDFCE6',bdr:'#95E17A',tc:'#14532d',ex:['🚢','⛵','🛥️']},
+   ],
+   items:[
+     {e:'🚗',n:'Car',k:'road',fact:'Cars have four wheels!'},{e:'🚌',n:'Bus',k:'road',fact:'Buses carry lots of passengers!'},
+     {e:'🏍️',n:'Motorbike',k:'road',fact:'Motorbikes have only two wheels!'},{e:'🚑',n:'Ambulance',k:'road',fact:'Ambulances rush to help people!'},
+     {e:'🚒',n:'Fire engine',k:'road',fact:'Fire engines carry water hoses!'},{e:'🚲',n:'Bicycle',k:'road',fact:'Bicycles are powered by pedalling!'},
+     {e:'✈️',n:'Airplane',k:'sky',fact:'Airplanes fly very high up!'},{e:'🚁',n:'Helicopter',k:'sky',fact:'Helicopters have spinning blades!'},
+     {e:'🛸',n:'UFO',k:'sky',fact:'UFOs are unidentified flying objects!'},{e:'🎈',n:'Hot air balloon',k:'sky',fact:'Hot air balloons float gently!'},
+     {e:'🚀',n:'Rocket',k:'sky',fact:'Rockets go all the way to space!'},{e:'🪂',n:'Parachute',k:'sky',fact:'Parachutes help people land safely!'},
+     {e:'🚢',n:'Ship',k:'water',fact:'Ships carry cargo across oceans!'},{e:'⛵',n:'Sailboat',k:'water',fact:'Sailboats use wind to move!'},
+     {e:'🛥️',n:'Speedboat',k:'water',fact:'Speedboats are very fast!'},{e:'🚤',n:'Motorboat',k:'water',fact:'Motorboats have powerful engines!'},
+   ]
+  },
+  {id:'weather',name:'Weather',icon:'⛅',desc:'Sort by weather type',
+   bins:[
+     {id:'sunny', lbl:'Sunny',  face:'😎', col:'#FFFBE0',bdr:'#FFD93D',tc:'#713f12',ex:['☀️','🌤️','😎']},
+     {id:'rainy', lbl:'Rainy',  face:'😢', col:'#E0FAFF',bdr:'#67E8F9',tc:'#0e7490',ex:['🌧️','☔','💧']},
+     {id:'snowy', lbl:'Snowy',  face:'🥶', col:'#F5EEFF',bdr:'#C084FC',tc:'#581c87',ex:['❄️','⛄','🌨️']},
+     {id:'stormy',lbl:'Stormy', face:'😱', col:'#FFF0F4',bdr:'#FF8FAB',tc:'#831843',ex:['⛈️','🌪️','⚡']},
+   ],
+   items:[
+     {e:'☀️',n:'Sun',k:'sunny',fact:'The sun gives us light and warmth!'},{e:'🌤️',n:'Partly cloudy',k:'sunny',fact:'Sometimes clouds cover the sun!'},
+     {e:'🌈',n:'Rainbow',k:'sunny',fact:'Rainbows appear after rain in sunshine!'},{e:'🏖️',n:'Beach',k:'sunny',fact:'Beaches are perfect on sunny days!'},
+     {e:'🌧️',n:'Rain cloud',k:'rainy',fact:'Rain clouds are dark and heavy!'},{e:'☔',n:'Umbrella',k:'rainy',fact:'Umbrellas keep us dry in rain!'},
+     {e:'💧',n:'Water drop',k:'rainy',fact:'Raindrops fall from clouds!'},{e:'🌊',n:'Puddle',k:'rainy',fact:'Puddles form when it rains a lot!'},
+     {e:'❄️',n:'Snowflake',k:'snowy',fact:'Every snowflake has a unique shape!'},{e:'⛄',n:'Snowman',k:'snowy',fact:'Snowmen are built from big snowballs!'},
+     {e:'🌨️',n:'Snowing',k:'snowy',fact:'Snow falls gently from clouds!'},{e:'🧊',n:'Ice',k:'snowy',fact:'Water freezes into ice when cold!'},
+     {e:'⛈️',n:'Thunderstorm',k:'stormy',fact:'Thunderstorms have rain AND lightning!'},{e:'🌪️',n:'Tornado',k:'stormy',fact:'Tornadoes spin around very fast!'},
+     {e:'⚡',n:'Lightning',k:'stormy',fact:'Lightning is a giant electric spark!'},{e:'🌩️',n:'Thunder',k:'stormy',fact:'Thunder is the sound lightning makes!'},
+   ]
+  },
+  {id:'clothes',name:'Clothes',icon:'👕',desc:'Sort by clothing type',
+   bins:[
+     {id:'top',   lbl:'Tops',     face:'👕', col:'#FFF0F0',bdr:'#FF6B6B',tc:'#7f1d1d',ex:['👕','👗','🧥']},
+     {id:'feet',  lbl:'Footwear', face:'👟', col:'#EDFCE6',bdr:'#95E17A',tc:'#14532d',ex:['👟','👠','🥾']},
+     {id:'head',  lbl:'Headwear', face:'🎩', col:'#FFFBE0',bdr:'#FFD93D',tc:'#713f12',ex:['🎩','⛑️','👒']},
+   ],
+   items:[
+     {e:'👕',n:'T-shirt',k:'top',fact:'T-shirts are the most popular clothing!'},{e:'👗',n:'Dress',k:'top',fact:'Dresses are worn on special occasions!'},
+     {e:'🧥',n:'Coat',k:'top',fact:'Coats keep us warm in winter!'},{e:'👔',n:'Shirt',k:'top',fact:'Shirts usually have buttons!'},
+     {e:'🧣',n:'Scarf',k:'top',fact:'Scarves wrap around the neck!'},{e:'🧤',n:'Gloves',k:'top',fact:'Gloves keep hands warm!'},
+     {e:'👟',n:'Sneakers',k:'feet',fact:'Sneakers are great for running!'},{e:'👠',n:'High heels',k:'feet',fact:'High heels make people taller!'},
+     {e:'🥾',n:'Boots',k:'feet',fact:'Boots protect feet in mud!'},{e:'🩴',n:'Sandals',k:'feet',fact:'Sandals are worn in summer!'},
+     {e:'🧦',n:'Socks',k:'feet',fact:'Socks keep feet cosy and warm!'},{e:'👞',n:'Dress shoes',k:'feet',fact:'Dress shoes are worn at parties!'},
+     {e:'🎩',n:'Top hat',k:'head',fact:'Top hats are very fancy!'},{e:'⛑️',n:'Helmet',k:'head',fact:'Helmets protect your head!'},
+     {e:'👒',n:'Sun hat',k:'head',fact:'Sun hats protect from sunburn!'},{e:'🪖',n:'Cap',k:'head',fact:'Caps keep the sun out of your eyes!'},
+   ]
+  }
+];
+
+const LEVELS={
+  easy:  {bins:2,items:4, rounds:5,timerSec:0, pts:10,label:'Easy'},
+  medium:{bins:3,items:6, rounds:6,timerSec:0, pts:15,label:'Medium'},
+  hard:  {bins:4,items:8, rounds:7,timerSec:30,pts:20,label:'Hard'},
+};
+
+const BADGE_DEFS=[
+  {id:'first_sort',   icon:'🎯',name:'First Sort',    desc:'Completed your first round'},
+  {id:'perfect_round',icon:'💎',name:'Perfect Round', desc:'Sorted a whole round with no mistakes'},
+  {id:'streak5',      icon:'🔥',name:'Hot Streak',    desc:'Got 5 in a row correct'},
+  {id:'streak10',     icon:'⚡',name:'Lightning',     desc:'Got 10 in a row correct'},
+  {id:'all_cats',     icon:'🌍',name:'Explorer',      desc:'Played all 8 categories'},
+  {id:'score200',     icon:'🏅',name:'200 Club',      desc:'Scored 200 points'},
+  {id:'score500',     icon:'🏆',name:'Champion',      desc:'Scored 500 points'},
+  {id:'perfect_game', icon:'👑',name:'Perfect Game',  desc:'100% accuracy in a full game'},
+  {id:'speedster',    icon:'⏱️',name:'Speedster',     desc:'Completed a Hard round before timer'},
+  {id:'collector',    icon:'🎪',name:'Collector',     desc:'Earned 5 different badges'},
+];
+
+/* ══════════════════════════════════════════
+   STATE
+══════════════════════════════════════════ */
+let selBuddy=BUDDIES[0], selCat=CATS[0], selLvl='easy';
+let timerOn=false, learnOn=false, soundOn=true, calmMode=false, hiCon=false;
+let round=0, score=0, streak=0, bestStreak=0, totalCorrect=0, totalAttempts=0;
+let roundItems=[], roundBins=[], roundSorted=0, roundMistakes=0;
+let selItem=null, dragItem=null, timerInt=null, timerLeft=0;
+let earnedBadges=new Set(), newBadgesThisGame=[], catsPlayed=new Set();
+let learnItems=[], learnIdx=0;
+
+/* ══════════════════════════════════════════
+   STORAGE
+══════════════════════════════════════════ */
+function loadBadges(){
+  try{ const s=localStorage.getItem('sortgame_badges'); if(s) earnedBadges=new Set(JSON.parse(s)); }catch(e){}
+}
+function saveBadges(){
+  try{ localStorage.setItem('sortgame_badges',JSON.stringify([...earnedBadges])); }catch(e){}
+}
+function loadCats(){
+  try{ const s=localStorage.getItem('sortgame_cats'); if(s) catsPlayed=new Set(JSON.parse(s)); }catch(e){}
+}
+function saveCats(){
+  try{ localStorage.setItem('sortgame_cats',JSON.stringify([...catsPlayed])); }catch(e){}
+}
+
+/* ══════════════════════════════════════════
+   AUDIO
+══════════════════════════════════════════ */
+let actx=null;
+function getAC(){ if(!actx) actx=new(window.AudioContext||window.webkitAudioContext)(); return actx; }
+function playTone(t){
+  if(!soundOn) return;
+  try{
+    const ac=getAC();
+    const play=(f,type,start,dur,vol)=>{ const o=ac.createOscillator(),g=ac.createGain(); o.connect(g);g.connect(ac.destination); o.type=type;o.frequency.value=f; g.gain.setValueAtTime(vol,ac.currentTime+start);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+start+dur); o.start(ac.currentTime+start);o.stop(ac.currentTime+start+dur); };
+    if(t==='correct'){[523,659,784].forEach((f,i)=>play(f,'sine',i*.12,.22,.2));}
+    else if(t==='wrong'){play(220,'sawtooth',0,.3,.13);play(180,'sawtooth',.15,.2,.1);}
+    else if(t==='cheer'){[523,659,784,1047,1319].forEach((f,i)=>play(f,'sine',i*.1,.25,.18));}
+    else if(t==='tick'){play(880,'sine',0,.08,.1);}
+    else if(t==='badge'){[784,1047,1319,1568].forEach((f,i)=>play(f,'sine',i*.08,.2,.15));}
+    else if(t==='place'){play(440,'sine',0,.12,.12);play(660,'sine',.1,.12,.1);}
+  }catch(e){}
+}
+
+/* ══════════════════════════════════════════
+   CONFETTI
+══════════════════════════════════════════ */
+const cc=document.getElementById('conf-canvas'),cx=cc.getContext('2d');
+let cp=[],caf=null;
+function confetti(){
+  if(calmMode) return;
+  cc.width=window.innerWidth;cc.height=window.innerHeight;
+  const cols=['#FF6B6B','#4ECDC4','#FFD93D','#C084FC','#95E17A','#FF8FAB','#67E8F9','#FFA94D'];
+  cp=[];
+  for(let i=0;i<140;i++) cp.push({x:Math.random()*cc.width,y:-20-Math.random()*100,w:7+Math.random()*9,h:5+Math.random()*7,col:cols[Math.floor(Math.random()*cols.length)],vx:(Math.random()-.5)*5,vy:3+Math.random()*5,rot:Math.random()*360,rv:(Math.random()-.5)*7});
+  if(caf) cancelAnimationFrame(caf);
+  dconf();
+  setTimeout(()=>{ if(caf) cancelAnimationFrame(caf); cx.clearRect(0,0,cc.width,cc.height); },3200);
+}
+function dconf(){
+  cx.clearRect(0,0,cc.width,cc.height);
+  cp.forEach(p=>{ cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot*Math.PI/180);cx.fillStyle=p.col;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore(); p.x+=p.vx;p.y+=p.vy;p.rot+=p.rv;p.vy+=.12; });
+  cp=cp.filter(p=>p.y<cc.height+20);
+  if(cp.length>0) caf=requestAnimationFrame(dconf);
+}
+
+/* ══════════════════════════════════════════
+   PARTICLES on bins
+══════════════════════════════════════════ */
+function spawnParticles(binEl, binId){
+  if(calmMode) return;
+  const emojis={red:'❤️',blue:'💧',green:'🌿',yellow:'⭐',tiny:'✨',medium:'🎈',big:'💥',giant:'🌟',
+    sea:'💦',farm:'🌾',jungle:'🍃',arctic:'❄️',fruit:'🍓',veg:'🥦',snack:'🍪',drink:'💧',
+    road:'🚗',sky:'✈️',water:'🌊',sunny:'☀️',rainy:'🌧️',snowy:'❄️',stormy:'⚡',
+    circle:'⭕',square:'⬜',triangle:'🔺',star:'⭐',top:'👕',feet:'👟',head:'🎩',red:'❤️'};
+  const e=emojis[binId]||'✨';
+  for(let i=0;i<4;i++){
+    const span=document.createElement('span');
+    span.textContent=e;
+    span.style.cssText=`position:absolute;font-size:16px;pointer-events:none;z-index:10;transition:all .6s ease;left:50%;top:50%;transform:translate(-50%,-50%);`;
+    binEl.appendChild(span);
+    const dx=(Math.random()-0.5)*80, dy=-30-Math.random()*40;
+    requestAnimationFrame(()=>{ span.style.transform=`translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`; span.style.opacity='0'; });
+    setTimeout(()=>span.remove(),700);
+  }
+}
+
+/* ══════════════════════════════════════════
+   BUDDY
+══════════════════════════════════════════ */
+function buddySay(type, extra=''){
+  const msgs=BUDDY_MSGS[type]||[];
+  const msg=msgs[Math.floor(Math.random()*msgs.length)]||'';
+  document.getElementById('buddy-msg').textContent=msg+(extra?' '+extra:'');
+  const face=document.getElementById('buddy-face');
+  face.textContent = type==='correct'?getBuddyHappy() : type==='wrong'?getBuddySad() : selBuddy.e;
+  if(!calmMode){
+    face.classList.remove('cheer','sad');
+    void face.offsetWidth;
+    face.classList.add(type==='correct'?'cheer':'sad');
+    setTimeout(()=>{ face.classList.remove('cheer','sad'); face.textContent=selBuddy.e; },600);
+  }
+}
+function getBuddyHappy(){ const h={'🐱':'😸','🐶':'🐶','🐸':'😄','🦊':'🤩','🐼':'😍','🦄':'🥳'}; return h[selBuddy.e]||selBuddy.e; }
+function getBuddySad(){ return selBuddy.e; }
+
+/* ══════════════════════════════════════════
+   BADGES
+══════════════════════════════════════════ */
+function checkBadges(){
+  const newOnes=[];
+  function award(id){ if(!earnedBadges.has(id)){ earnedBadges.add(id); newOnes.push(id); saveBadges(); } }
+  if(round===1) award('first_sort');
+  if(roundMistakes===0) award('perfect_round');
+  if(streak>=5) award('streak5');
+  if(streak>=10) award('streak10');
+  if(catsPlayed.size>=CATS.length) award('all_cats');
+  if(score>=200) award('score200');
+  if(score>=500) award('score500');
+  if(totalAttempts>0&&totalCorrect===totalAttempts) award('perfect_game');
+  if(earnedBadges.size>=5) award('collector');
+  if(newOnes.length>0){ newBadgesThisGame.push(...newOnes); playTone('badge'); }
+  return newOnes;
+}
+function renderBadges(){
+  const row=document.getElementById('badge-row');
+  row.innerHTML='';
+  BADGE_DEFS.forEach(b=>{
+    const d=document.createElement('div');
+    d.className='badge-chip'+(earnedBadges.has(b.id)?' earned':'');
+    d.innerHTML=`<span class="bi">${b.icon}</span>${b.name}`;
+    d.title=b.desc;
+    row.appendChild(d);
+  });
+}
+
+/* ══════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════ */
+function shuf(a){return [...a].sort(()=>Math.random()-.5);}
+function showScr(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+
+/* ══════════════════════════════════════════
+   BUILD WELCOME
+══════════════════════════════════════════ */
+function buildWelcome(){
+  // Buddies
+  const br=document.getElementById('buddy-row');
+  br.innerHTML='';
+  BUDDIES.forEach(b=>{
+    const d=document.createElement('div');
+    d.className='buddy-pick'+(b.e===selBuddy.e?' sel':'');
+    d.textContent=b.e; d.title=b.name;
+    d.onclick=()=>{ selBuddy=b; document.querySelectorAll('.buddy-pick').forEach(x=>x.classList.remove('sel')); d.classList.add('sel'); document.getElementById('buddy-face').textContent=b.e; };
+    br.appendChild(d);
+  });
+  // Categories
+  const cg=document.getElementById('cat-grid');
+  cg.innerHTML='';
+  CATS.forEach(cat=>{
+    const d=document.createElement('div');
+    d.className='cat-btn'+(cat.id===selCat.id?' sel':'');
+    d.innerHTML=`<div class="cat-icon">${cat.icon}</div><div class="cat-name">${cat.name}</div><div class="cat-desc">${cat.desc}</div>`;
+    d.onclick=()=>{ selCat=cat; document.querySelectorAll('.cat-btn').forEach(x=>x.classList.remove('sel')); d.classList.add('sel'); };
+    cg.appendChild(d);
+  });
+  // Levels
+  const lr=document.getElementById('lvl-row');
+  lr.innerHTML='';
+  Object.entries(LEVELS).forEach(([k,v])=>{
+    const d=document.createElement('div');
+    d.className='lvl-btn'+(k===selLvl?' sel':'');
+    d.dataset.lvl=k;
+    d.innerHTML=`<div class="lvl-icon">${k==='easy'?'⭐':k==='medium'?'⭐⭐':'⭐⭐⭐'}</div><div class="lvl-name">${v.label}</div><div class="lvl-hint">${v.bins} bins · ${v.items} items · ${v.rounds} rounds</div>`;
+    d.onclick=()=>{ selLvl=k; document.querySelectorAll('.lvl-btn').forEach(x=>x.classList.remove('sel')); d.classList.add('sel'); };
+    lr.appendChild(d);
+  });
+  renderBadges();
+}
+
+/* ══════════════════════════════════════════
+   LEARN MODE
+══════════════════════════════════════════ */
+function startLearnMode(){
+  const cfg=LEVELS[selLvl];
+  const bins=selCat.bins.slice(0,cfg.bins);
+  learnItems=selCat.items.filter(it=>bins.some(b=>b.id===it.k));
+  learnIdx=0;
+  showScr('learn-screen');
+  showLearnItem();
+}
+function showLearnItem(){
+  const item=learnItems[learnIdx];
+  const bin=selCat.bins.find(b=>b.id===item.k);
+  const card=document.getElementById('learn-card');
+  card.classList.remove('reveal'); void card.offsetWidth; card.classList.add('reveal');
+  document.getElementById('learn-emoji').textContent=item.e;
+  document.getElementById('learn-item-name').textContent=item.n;
+  const badge=document.getElementById('learn-bin-badge');
+  badge.textContent=bin.face+' '+bin.lbl;
+  badge.style.cssText=`background:${bin.col};border:2px solid ${bin.bdr};color:${bin.tc};border-radius:20px;display:inline-flex;align-items:center;gap:6px;padding:7px 16px;font-size:14px;font-weight:800;margin-bottom:10px;`;
+  document.getElementById('learn-fun-fact').textContent='"'+item.fact+'"';
+  const pct=Math.round((learnIdx+1)/learnItems.length*100);
+  document.getElementById('learn-prog-fill').style.width=pct+'%';
+  document.getElementById('learn-prog-lbl').textContent=(learnIdx+1)+' of '+learnItems.length;
+  document.getElementById('learn-prev').style.display=learnIdx===0?'none':'block';
+  const isLast=learnIdx===learnItems.length-1;
+  document.getElementById('learn-next').style.display=isLast?'none':'block';
+  document.getElementById('learn-play').style.display=isLast?'block':'none';
+}
+
+/* ══════════════════════════════════════════
+   PREVIEW
+══════════════════════════════════════════ */
+function showPreview(){
+  const cfg=LEVELS[selLvl];
+  const bins=selCat.bins.slice(0,cfg.bins);
+  document.getElementById('prev-title').textContent='Sorting: '+selCat.name;
+  document.getElementById('prev-sub').textContent='You will sort '+cfg.items+' items into '+bins.length+' bins. Here are the bins!';
+  const pb=document.getElementById('preview-bins');
+  pb.innerHTML='';
+  bins.forEach(bin=>{
+    const d=document.createElement('div');
+    d.className='prev-bin';
+    d.style.cssText=`background:${bin.col};border-color:${bin.bdr};`;
+    d.innerHTML=`<div class="prev-bin-icon">${bin.face}</div><div class="prev-bin-name" style="color:${bin.tc}">${bin.lbl}</div><div class="prev-examples">${bin.ex.join(' ')}</div>`;
+    pb.appendChild(d);
+  });
+  showScr('preview');
+}
+
+/* ══════════════════════════════════════════
+   GAME
+══════════════════════════════════════════ */
+function startGame(){
+  round=0;score=0;streak=0;bestStreak=0;totalCorrect=0;totalAttempts=0;
+  newBadgesThisGame=[];
+  catsPlayed.add(selCat.id); saveCats();
+  for(let i=1;i<=5;i++) document.getElementById('gs'+i).classList.remove('lit');
+  document.getElementById('hs-val').textContent='0';
+  document.getElementById('hst-val').textContent='0';
+  document.getElementById('hl-name').textContent=LEVELS[selLvl].label;
+  document.getElementById('buddy-face').textContent=selBuddy.e;
+  document.getElementById('buddy-msg').textContent='Let\'s sort! Pick an item then tap a bin!';
+  nextRound();
+}
+
+function nextRound(){
+  if(timerInt){clearInterval(timerInt);timerInt=null;}
+  round++; selItem=null; roundSorted=0; roundMistakes=0;
+  document.getElementById('fb').textContent='';
+  document.getElementById('fb').className='';
+  document.getElementById('next-btn').style.display='none';
+  document.getElementById('hs-val').textContent=score;
+  document.getElementById('hst-val').textContent=streak;
+  document.getElementById('hr-val').textContent=round+'/'+LEVELS[selLvl].rounds;
+
+  const cfg=LEVELS[selLvl];
+  roundBins=selCat.bins.slice(0,cfg.bins);
+
+  // Build items — ensure each bin has at least one item
+  const eligible=selCat.items.filter(it=>roundBins.some(b=>b.id===it.k));
+  let pool=[];
+  roundBins.forEach(b=>{ const matching=shuf(eligible.filter(it=>it.k===b.id)); pool.push(...matching.slice(0,Math.ceil(cfg.items/roundBins.length))); });
+  roundItems=shuf(pool).slice(0,cfg.items);
+
+  document.getElementById('prog-fill').style.width='0%';
+  document.getElementById('prog-txt').textContent='0 of '+cfg.items+' sorted';
+  document.getElementById('instr').textContent=selCat.desc+' — tap an item, then tap the right bin!';
+
+  // BINS
+  const ba=document.getElementById('bins-area');
+  ba.className='b'+Math.min(roundBins.length,4);
+  ba.innerHTML='';
+  roundBins.forEach(bin=>{
+    const d=document.createElement('div');
+    d.className='bin';
+    d.style.cssText=`background:${bin.col};border-color:${bin.bdr};`;
+    d.innerHTML=`<div class="bin-face">${bin.face}</div><div class="bin-lbl" style="color:${bin.tc}">${bin.lbl}</div><div class="bin-cnt" style="color:${bin.tc}" id="bc-${bin.id}">0 sorted</div><div class="bin-placed" id="bp-${bin.id}"></div>`;
+    d.onclick=()=>dropToBin(bin,d);
+    d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('dov');});
+    d.addEventListener('dragleave',()=>d.classList.remove('dov'));
+    d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('dov');if(dragItem) dropToBin(bin,d);});
+    ba.appendChild(d);
+  });
+
+  // ITEMS
+  const ia=document.getElementById('items-area');
+  ia.innerHTML='';
+  roundItems.forEach((item,idx)=>{
+    const d=document.createElement('div');
+    d.className='item';
+    d.draggable=true;
+    d.dataset.idx=idx;
+    d.innerHTML=`<span class="item-e">${item.e}</span><span class="item-n">${item.n}</span>`;
+    d.onclick=()=>tapItem(d,item,idx);
+    d.addEventListener('dragstart',e=>{
+      dragItem={el:d,item,idx};
+      const ghost=document.getElementById('dg'); ghost.textContent=item.e; ghost.style.display='block';
+      e.dataTransfer.effectAllowed='move';
+      setTimeout(()=>d.style.opacity='.3',0);
+    });
+    d.addEventListener('dragend',()=>{ document.getElementById('dg').style.display='none'; if(!d.classList.contains('placed')) d.style.opacity=''; dragItem=null; });
+    ia.appendChild(d);
+  });
+
+  document.addEventListener('dragover',e=>{ const g=document.getElementById('dg'); if(g.style.display!=='none'){g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';} },{passive:true});
+
+  if(timerOn && cfg.timerSec>0) startTimer(cfg.timerSec);
+  else document.getElementById('timer-wrap').style.display='none';
+
+  showScr('game');
+}
+
+function startTimer(sec){
+  timerLeft=sec;
+  const wrap=document.getElementById('timer-wrap'),fill=document.getElementById('timer-fill'),lbl=document.getElementById('timer-lbl');
+  wrap.style.display='block';
+  fill.style.width='100%'; fill.style.background='var(--g)'; lbl.textContent=sec+'s';
+  timerInt=setInterval(()=>{
+    timerLeft--;
+    const pct=Math.max(0,timerLeft/sec*100);
+    fill.style.width=pct+'%';
+    fill.style.background=timerLeft>10?'var(--g)':timerLeft>5?'var(--y)':'var(--r)';
+    lbl.textContent=timerLeft+'s';
+    if(timerLeft<=5&&timerLeft>0) playTone('tick');
+    if(timerLeft<=0){ clearInterval(timerInt); timerInt=null; timeUp(); }
+  },1000);
+}
+
+function timeUp(){
+  document.querySelectorAll('.item:not(.placed)').forEach(el=>el.classList.add('placed'));
+  document.getElementById('fb').textContent='⏰ Time\'s up! Moving on...';
+  document.getElementById('fb').className='oops';
+  selItem=null;
+  setTimeout(()=>{
+    if(round>=LEVELS[selLvl].rounds) showEnd();
+    else document.getElementById('next-btn').style.display='block';
+  },1400);
+}
+
+function tapItem(el,item,idx){
+  if(el.classList.contains('placed')) return;
+  document.querySelectorAll('.item').forEach(i=>i.classList.remove('sel'));
+  if(selItem&&selItem.idx===idx){ selItem=null; return; }
+  el.classList.add('sel');
+  selItem={el,item,idx};
+}
+
+function dropToBin(bin,binEl){
+  const si=selItem||dragItem;
+  if(!si) return;
+  const {el,item}=si;
+  totalAttempts++;
+  const isCorrect=bin.id===item.k;
+
+  if(isCorrect){
+    el.classList.remove('sel','dragging'); el.style.opacity='';
+    el.classList.add('placed');
+    if(!calmMode){el.classList.add('ranim');setTimeout(()=>el.classList.remove('ranim'),400);}
+
+    // Add to bin
+    const placed=document.getElementById('bp-'+bin.id);
+    const mini=document.createElement('span'); mini.className='bmini'; mini.textContent=item.e; placed.appendChild(mini);
+    const cnt=document.getElementById('bc-'+bin.id);
+    cnt.textContent=(parseInt(cnt.textContent)||0)+1+' sorted';
+
+    // Bin reactions
+    if(!calmMode){
+      binEl.classList.add('banim','happy');
+      setTimeout(()=>binEl.classList.remove('banim','happy'),500);
+      spawnParticles(binEl,bin.id);
+    }
+
+    score+=LEVELS[selLvl].pts; streak++; if(streak>bestStreak) bestStreak=streak;
+    totalCorrect++; roundSorted++;
+    document.getElementById('hs-val').textContent=score;
+    document.getElementById('hst-val').textContent=streak;
+
+    const cfg=LEVELS[selLvl];
+    document.getElementById('prog-fill').style.width=Math.round(roundSorted/cfg.items*100)+'%';
+    document.getElementById('prog-txt').textContent=roundSorted+' of '+cfg.items+' sorted';
+    updateStars();
+    playTone('correct');
+    buddySay('correct');
+    document.getElementById('fb').textContent='🌟 Yes! '+item.n+' goes in '+bin.lbl+'!';
+    document.getElementById('fb').className='good';
+
+    selItem=null; dragItem=null;
+
+    if(roundSorted>=cfg.items){
+      if(timerInt){clearInterval(timerInt);timerInt=null; checkBadges(); /* speedster badge */ if(!earnedBadges.has('speedster')){ earnedBadges.add('speedster'); saveBadges(); newBadgesThisGame.push('speedster'); } }
+      checkBadges();
+      setTimeout(()=>{
+        if(round>=cfg.rounds) showEnd();
+        else{
+          buddySay('roundDone');
+          document.getElementById('fb').textContent='🎉 Round '+round+' complete! Amazing!';
+          document.getElementById('next-btn').style.display='block';
+          playTone('cheer');
+        }
+      },700);
+    }
+  } else {
+    streak=0; roundMistakes++;
+    document.getElementById('hst-val').textContent=0;
+    if(!calmMode){
+      el.classList.add('wanim'); setTimeout(()=>el.classList.remove('wanim'),400);
+      binEl.classList.add('surprised'); setTimeout(()=>binEl.classList.remove('surprised'),400);
+    }
+    playTone('wrong');
+    buddySay('wrong');
+    const correctBin=roundBins.find(b=>b.id===item.k);
+    document.getElementById('fb').textContent='💡 Try again! '+item.n+' belongs in '+(correctBin?correctBin.lbl:'another bin');
+    document.getElementById('fb').className='oops';
+    selItem=null; dragItem=null;
+    document.querySelectorAll('.item').forEach(i=>i.classList.remove('sel'));
+  }
+}
+
+function updateStars(){
+  const cfg=LEVELS[selLvl];
+  const maxPts=cfg.rounds*cfg.items*cfg.pts;
+  const lit=Math.min(5,Math.ceil(score/maxPts*5));
+  for(let i=1;i<=5;i++) document.getElementById('gs'+i).classList.toggle('lit',i<=lit);
+}
+
+/* ══════════════════════════════════════════
+   END SCREEN
+══════════════════════════════════════════ */
+function showEnd(){
+  showScr('end');
+  const cfg=LEVELS[selLvl];
+  const maxPts=cfg.rounds*cfg.items*cfg.pts;
+  const acc=totalAttempts>0?Math.round(totalCorrect/totalAttempts*100):0;
+  const pct=score/maxPts;
+
+  let trophy,msg,sub,stars;
+  if(pct>=.95){trophy='🏆';msg='Perfect Sorter!';sub='You sorted everything perfectly! You\'re incredible!';stars='⭐⭐⭐⭐⭐';confetti();playTone('cheer');}
+  else if(pct>=.75){trophy='🎉';msg='Amazing job!';sub='You\'re a brilliant sorter! Keep it up!';stars='⭐⭐⭐⭐';playTone('cheer');}
+  else if(pct>=.5){trophy='😊';msg='Well done!';sub='Great effort! Try again to beat your score!';stars='⭐⭐⭐';}
+  else{trophy='💪';msg='Keep going!';sub='Every time you sort, you get better and better!';stars='⭐⭐';}
+
+  document.getElementById('end-buddy').textContent=trophy;
+  document.getElementById('end-title').textContent=msg;
+  document.getElementById('end-sub').textContent=sub;
+  document.getElementById('end-stars').textContent=stars;
+  document.getElementById('es-score').textContent=score;
+  document.getElementById('es-acc').textContent=acc+'%';
+  document.getElementById('es-streak').textContent=bestStreak;
+
+  // New badges
+  const nb=document.getElementById('new-badges');
+  const nbl=document.getElementById('new-badges-list');
+  nbl.innerHTML='';
+  if(newBadgesThisGame.length>0){
+    nb.style.display='block';
+    newBadgesThisGame.forEach(id=>{
+      const def=BADGE_DEFS.find(b=>b.id===id);
+      if(!def) return;
+      const d=document.createElement('div'); d.className='new-badge';
+      d.innerHTML=`<span class="nbi">${def.icon}</span><span class="nbn">${def.name}</span>`;
+      d.title=def.desc;
+      nbl.appendChild(d);
+    });
+  } else nb.style.display='none';
+}
+
+/* ══════════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════════ */
+document.getElementById('start-btn').onclick=()=>{ if(learnOn) startLearnMode(); else showPreview(); };
+document.getElementById('prev-go').onclick=()=>startGame();
+document.getElementById('learn-prev').onclick=()=>{ if(learnIdx>0){learnIdx--;showLearnItem();} };
+document.getElementById('learn-next').onclick=()=>{ if(learnIdx<learnItems.length-1){learnIdx++;showLearnItem();} };
+document.getElementById('learn-play').onclick=()=>showPreview();
+document.getElementById('next-btn').onclick=()=>nextRound();
+document.getElementById('btn-again').onclick=()=>startGame();
+document.getElementById('btn-home').onclick=()=>{ if(timerInt){clearInterval(timerInt);timerInt=null;} buildWelcome(); showScr('welcome'); };
+
+document.getElementById('btn-snd').onclick=()=>{ soundOn=!soundOn; document.getElementById('btn-snd').textContent=soundOn?'🔊':'🔇'; };
+document.getElementById('btn-calm').onclick=()=>{ calmMode=!calmMode; document.getElementById('btn-calm').classList.toggle('on',calmMode); };
+document.getElementById('btn-hc').onclick=()=>{ hiCon=!hiCon; document.body.classList.toggle('hc',hiCon); document.getElementById('btn-hc').classList.toggle('on',hiCon); };
+document.getElementById('btn-learn').onclick=()=>{ if(document.getElementById('welcome').classList.contains('active')){ learnOn=!learnOn; document.getElementById('tog-learn').classList.toggle('on',learnOn); document.getElementById('btn-learn').classList.toggle('on',learnOn); } };
+
+document.getElementById('tog-timer').onclick=function(){ timerOn=!timerOn; this.classList.toggle('on',timerOn); };
+document.getElementById('tog-learn').onclick=function(){ learnOn=!learnOn; this.classList.toggle('on',learnOn); document.getElementById('btn-learn').classList.toggle('on',learnOn); };
+
+/* ══════════════════════════════════════════
+   INIT
+══════════════════════════════════════════ */
+loadBadges(); loadCats();
+buildWelcome();
+</script>
+
+<script>
+if('serviceWorker' in navigator){
+  const sw=`const CACHE='sort-game-v1';const A=[self.location.pathname];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(A))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
+  const blob=new Blob([sw],{type:'application/javascript'});
+  navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});
+}
+let _dp=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();_dp=e;document.getElementById('install-banner')&&(document.getElementById('install-banner').style.display='flex');});
+window.addEventListener('appinstalled',()=>{document.getElementById('install-banner')&&(document.getElementById('install-banner').style.display='none');});
+document.addEventListener('DOMContentLoaded',()=>{
+  const ib=document.getElementById('install-btn');
+  const id2=document.getElementById('install-dismiss');
+  if(ib)ib.onclick=async()=>{if(_dp){_dp.prompt();await _dp.userChoice;_dp=null;document.getElementById('install-banner').style.display='none';}};
+  if(id2)id2.onclick=()=>document.getElementById('install-banner').style.display='none';
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone;
+  const iosT=document.getElementById('ios-tip');
+  if(isIOS&&iosT)iosT.style.display='block';
+});
+</script>
+</body>
+</html>
